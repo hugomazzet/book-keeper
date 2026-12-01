@@ -120,3 +120,5 @@ $couleur = static fn (int $centimes): string => $centimes < 0 ? 'text-alerte' : 
         </ul>
     </section>
 <?php endforeach ?>
+
+<a href="<?= e(url('saisie')) ?>" class="bouton bouton-flottant">+ Ajouter</a>
