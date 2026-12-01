@@ -43,6 +43,26 @@ $liste = static function (string $nom, array $options) use ($champs): string {
         <input type="hidden" name="envoi" value="<?= e($envoi) ?>">
         <input type="hidden" name="version" <?= $valeur('version') ?>>
 
+        <div class="sm:col-span-2">
+            <label for="client" class="etiquette">Client</label>
+            <input <?= $attributs('client') ?> <?= $valeur('client') ?> type="text" required maxlength="150" list="clients"
+                   autocomplete="off" autocapitalize="words" autocorrect="off" spellcheck="false" class="champ mt-2">
+            <datalist id="clients">
+                <?php foreach ($clients as $suggestion): ?><option value="<?= e($suggestion) ?>"></option><?php endforeach ?>
+            </datalist>
+            <?= $erreur('client') ?>
+        </div>
+
+        <div class="sm:col-span-2">
+            <label for="designation" class="etiquette">Désignation</label>
+            <input <?= $attributs('designation') ?> <?= $valeur('designation') ?> type="text" required maxlength="200"
+                   list="designations" autocomplete="off" class="champ mt-2">
+            <datalist id="designations">
+                <?php foreach ($designations as $suggestion): ?><option value="<?= e($suggestion) ?>"></option><?php endforeach ?>
+            </datalist>
+            <?= $erreur('designation') ?>
+        </div>
+
         <div>
             <label for="montant" class="etiquette">Montant</label>
             <div class="relative mt-2">
@@ -84,26 +104,6 @@ $liste = static function (string $nom, array $options) use ($champs): string {
                 <?php endforeach ?>
             </div>
             <?= $erreur('regime') ?>
-        </div>
-
-        <div class="sm:col-span-2">
-            <label for="client" class="etiquette">Client</label>
-            <input <?= $attributs('client') ?> <?= $valeur('client') ?> type="text" required maxlength="150" list="clients"
-                   autocomplete="off" autocapitalize="words" autocorrect="off" spellcheck="false" class="champ mt-2">
-            <datalist id="clients">
-                <?php foreach ($clients as $suggestion): ?><option value="<?= e($suggestion) ?>"></option><?php endforeach ?>
-            </datalist>
-            <?= $erreur('client') ?>
-        </div>
-
-        <div class="sm:col-span-2">
-            <label for="designation" class="etiquette">Désignation</label>
-            <input <?= $attributs('designation') ?> <?= $valeur('designation') ?> type="text" required maxlength="200"
-                   list="designations" autocomplete="off" class="champ mt-2">
-            <datalist id="designations">
-                <?php foreach ($designations as $suggestion): ?><option value="<?= e($suggestion) ?>"></option><?php endforeach ?>
-            </datalist>
-            <?= $erreur('designation') ?>
         </div>
 
         <div>

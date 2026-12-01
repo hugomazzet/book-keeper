@@ -74,12 +74,6 @@
         &:checked::before { @apply translate-x-5; }
     }
 
-    /* Toujours accessible au pouce sur iPhone */
-    .bouton-flottant {
-        @apply fixed right-4 inline-flex items-center shadow-lg;
-        bottom: calc(1rem + env(safe-area-inset-bottom));
-    }
-
     /* Liste déroulante avec son chevron */
     .selection {
         @apply relative;
