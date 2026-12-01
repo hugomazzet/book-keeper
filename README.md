@@ -14,6 +14,14 @@ php -S localhost:8000 -t public
 Depuis l'iPhone (même Wi-Fi) : `php -S 0.0.0.0:8000 -t public`, puis
 `http://<IP du Mac>:8000`. L'IP s'affiche avec `ipconfig getifaddr en0`.
 
+## Base de développement et tests
+
+```sh
+php bin/donnees-test.php            # fausses données dans data/dev.sqlite
+php bin/donnees-test.php --ecraser  # repart d'une base neuve
+php tests/lancer.php                # tests, sur des bases temporaires
+```
+
 ## CSS
 
 `bin/css.sh` compile une fois, `bin/css.sh --watch` recompile à chaque modification.

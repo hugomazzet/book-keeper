@@ -5,6 +5,16 @@ declare(strict_types=1);
 
 const RACINE = __DIR__ . '/..';
 
+require RACINE . '/src/listes.php';
+
+// Charge automatiquement src/NomDeClasse.php
+spl_autoload_register(static function (string $classe): void {
+    $fichier = __DIR__ . "/$classe.php";
+    if (is_file($fichier)) {
+        require $fichier;
+    }
+});
+
 date_default_timezone_set('Europe/Paris');
 mb_internal_encoding('UTF-8');
 error_reporting(E_ALL);

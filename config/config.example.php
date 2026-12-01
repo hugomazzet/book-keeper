@@ -12,6 +12,11 @@ return [
     // HORS du dossier de l'application, pour qu'un envoi FTP ne l'écrase jamais.
     'base' => __DIR__ . '/../data/dev.sqlite',
 
+    // En production, la base n'est jamais créée automatiquement (un mauvais chemin
+    // donnerait un livre vide). Mettre true pour la toute première visite
+    // seulement, puis remettre false.
+    'creer_base' => false,
+
     // Dossier privé des sessions et du journal d'erreurs.
     'dossier_prive' => __DIR__ . '/../data',
 ];
