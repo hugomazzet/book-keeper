@@ -14,9 +14,17 @@
     <header class="border-b border-trait bg-carte">
         <div class="mx-auto flex max-w-5xl items-center justify-between px-4 py-4">
             <a href="<?= e(url('accueil')) ?>" class="text-lg font-semibold tracking-tight">Book Keeper</a>
-            <?php if (est_dev()): ?>
-                <span class="rounded-full bg-accent/10 px-3 py-1 text-xs font-medium text-accent">Développement</span>
-            <?php endif ?>
+            <div class="flex items-center gap-3">
+                <?php if (est_dev()): ?>
+                    <span class="rounded-full bg-accent/10 px-3 py-1 text-xs font-medium text-accent">Développement</span>
+                <?php endif ?>
+                <?php if (Auth::connecte()): ?>
+                    <form method="post" action="<?= e(url('deconnexion')) ?>">
+                        <?= Csrf::champ() ?>
+                        <button type="submit" class="min-h-11 cursor-pointer text-sm text-discret hover:text-texte">Déconnexion</button>
+                    </form>
+                <?php endif ?>
+            </div>
         </div>
     </header>
     <main class="mx-auto max-w-5xl px-4 py-6">

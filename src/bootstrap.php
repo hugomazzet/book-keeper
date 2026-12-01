@@ -40,10 +40,14 @@ function config(string $cle): mixed
     return $valeurs[$cle];
 }
 
-/** Vrai seulement si l'environnement est explicitement 'dev'. */
+/**
+ * Vrai seulement si l'environnement est 'dev' ET si PHP tourne en local (terminal
+ * ou serveur intégré) : une configuration de dev envoyée par erreur chez
+ * l'hébergeur n'affaiblit donc pas la sécurité du site.
+ */
 function est_dev(): bool
 {
-    return config('environnement') === 'dev';
+    return config('environnement') === 'dev' && in_array(PHP_SAPI, ['cli', 'cli-server'], true);
 }
 
 /** Échappe un texte pour l'affichage HTML. À utiliser partout dans les vues. */
@@ -56,6 +60,13 @@ function e(string|int|null $texte): string
 function url(string $page, array $parametres = []): string
 {
     return 'index.php?' . http_build_query(['page' => $page] + $parametres);
+}
+
+/** Redirige vers une page et arrête le script. */
+function rediriger(string $page, array $parametres = []): never
+{
+    header('Location: ' . url($page, $parametres), true, 303);
+    exit;
 }
 
 /** Adresse d'un fichier de assets/, avec sa date pour contourner le cache. */

@@ -17,12 +17,39 @@ if (!est_dev()) {
     header('Strict-Transport-Security: max-age=31536000');
 }
 
-// Seules les pages de cette liste peuvent être chargées.
-const PAGES = ['accueil'];
+// Seules les pages de ces listes peuvent être chargées.
+const PAGES_PUBLIQUES = ['connexion'];
+const PAGES           = ['accueil', 'deconnexion'];
+
+$methode = $_SERVER['REQUEST_METHOD'];
+if (!in_array($methode, ['GET', 'HEAD', 'POST'], true)) {
+    http_response_code(405);
+    exit;
+}
+
+Auth::demarrer();
 
 $page = $_GET['page'] ?? 'accueil';
+$page = is_string($page) ? $page : '';
 
-if (!is_string($page) || !in_array($page, PAGES, true)) {
+// 1. Sans connexion, seules les pages publiques sont accessibles.
+if (!Auth::connecte() && !in_array($page, PAGES_PUBLIQUES, true)) {
+    rediriger('connexion');
+}
+
+// 2. Tout envoi de formulaire doit porter un jeton CSRF valide.
+if ($methode === 'POST' && !Csrf::valide()) {
+    if (!Auth::connecte()) {
+        $_SESSION['message'] = 'La page avait expiré, réessaie.';
+        rediriger('connexion');
+    }
+    http_response_code(403);
+    afficher('refus', titre: 'Formulaire expiré');
+    exit;
+}
+
+// 3. Affichage de la page.
+if (!in_array($page, [...PAGES_PUBLIQUES, ...PAGES], true)) {
     http_response_code(404);
     afficher('introuvable', titre: 'Page introuvable');
     exit;

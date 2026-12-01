@@ -27,4 +27,11 @@ php tests/lancer.php                # tests, sur des bases temporaires
 `bin/css.sh` compile une fois, `bin/css.sh --watch` recompile à chaque modification.
 Le CSS compilé est versionné. La CLI Tailwind est téléchargée au premier lancement.
 
-Mot de passe, déploiement et sauvegarde : complétés aux étapes correspondantes.
+## Mot de passe
+
+`php bin/mot-de-passe.php` affiche une ligne à coller dans `config/config.php`.
+Changer le mot de passe ferme toutes les sessions ouvertes.
+
+Bloqué après trop d'essais ? Attendre, ou supprimer `tentatives.sqlite` du dossier privé.
+
+Déploiement et sauvegarde : complétés aux étapes correspondantes.

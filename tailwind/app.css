@@ -11,6 +11,8 @@
     --color-texte: #1f1d1a;
     --color-discret: #6b665d;
     --color-accent: #1d6b54;
+    --color-sur-accent: #ffffff;
+    --color-alerte: #b3261e;
 }
 
 @layer base {
@@ -23,6 +25,8 @@
             --color-texte: #f0eee9;
             --color-discret: #a8a298;
             --color-accent: #6cc7a8;
+            --color-sur-accent: #10231c;
+            --color-alerte: #ff9b91;
         }
     }
 
@@ -35,5 +39,16 @@
 @layer components {
     .carte {
         @apply rounded-2xl border border-trait bg-carte p-5 sm:p-8;
+    }
+
+    /* 16 px minimum : en dessous, Safari iOS zoome sur le champ */
+    .champ {
+        @apply block min-h-12 w-full rounded-xl border border-trait bg-fond px-4 text-base outline-none
+               focus:border-accent focus:ring-2 focus:ring-accent/30;
+    }
+
+    .bouton {
+        @apply min-h-12 cursor-pointer rounded-xl bg-accent px-5 font-medium text-sur-accent
+               hover:opacity-90 focus-visible:ring-2 focus-visible:ring-accent/40;
     }
 }

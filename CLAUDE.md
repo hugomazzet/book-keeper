@@ -55,7 +55,12 @@ created_at, updated_at. Contraintes CHECK, index sur la date, migrations via `PR
 - Hash password_hash dans la configuration, cookies HttpOnly/Secure/SameSite, CSRF partout,
   requêtes préparées, échappement `e()` partout. CSP stricte : ni script ni style en ligne.
 
+- CSRF et connexion vérifiés au même endroit, dans `public/index.php`, avant toute page.
+- `est_dev()` n'est vrai qu'en local (cli, cli-server), même si la configuration dit 'dev'.
+- Tentatives de connexion dans `tentatives.sqlite`, séparé de la base comptable.
+
 ## Commandes
+- Mot de passe : `php bin/mot-de-passe.php`
 - Serveur : `php -S localhost:8000 -t public` (iPhone : `0.0.0.0:8000`)
 - Tests : `php tests/lancer.php` (bases temporaires uniquement)
 - Données fictives : `php bin/donnees-test.php [--ecraser]`

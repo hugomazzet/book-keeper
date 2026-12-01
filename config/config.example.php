@@ -19,4 +19,10 @@ return [
 
     // Dossier privé des sessions et du journal d'erreurs.
     'dossier_prive' => __DIR__ . '/../data',
+
+    // Hash du mot de passe, généré par : php bin/mot-de-passe.php
+    'mot_de_passe_hash' => '',
+
+    // Déconnexion automatique après cette durée sans activité.
+    'inactivite_minutes' => 60,
 ];
