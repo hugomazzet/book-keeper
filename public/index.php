@@ -6,11 +6,19 @@ declare(strict_types=1);
 
 require __DIR__ . '/../src/bootstrap.php';
 
+// Second rempart si le .htaccess manquait : jamais de mot de passe sans HTTPS.
+if (!est_dev() && !requete_https()) {
+    header('Location: https://' . ($_SERVER['HTTP_HOST'] ?? '') . ($_SERVER['REQUEST_URI'] ?? '/'), true, 301);
+    exit;
+}
+
 // En-têtes de sécurité (aucun script ni style externe ou en ligne).
 header_remove('X-Powered-By');
 header("Content-Security-Policy: default-src 'self'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'; object-src 'none'");
 header('X-Content-Type-Options: nosniff');
 header('Referrer-Policy: same-origin');
+header('Cross-Origin-Opener-Policy: same-origin');
+header('Permissions-Policy: camera=(), geolocation=(), microphone=()');
 header('X-Robots-Tag: noindex, nofollow');
 header('Cache-Control: no-store');
 if (!est_dev()) {
@@ -19,7 +27,7 @@ if (!est_dev()) {
 
 // Seules les pages de ces listes peuvent être chargées.
 const PAGES_PUBLIQUES = ['connexion'];
-const PAGES           = ['liste', 'saisie', 'suppression', 'export', 'import', 'sauvegarde', 'deconnexion'];
+const PAGES           = ['liste', 'saisie', 'suppression', 'export', 'import', 'sauvegarde', 'diagnostic', 'deconnexion'];
 
 $methode = $_SERVER['REQUEST_METHOD'];
 if (!in_array($methode, ['GET', 'HEAD', 'POST'], true)) {

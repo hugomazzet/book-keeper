@@ -4,6 +4,7 @@ DirectoryIndex index.php
 # HTTPS obligatoire
 RewriteEngine On
 RewriteCond %{HTTPS} !=on
+RewriteCond %{HTTP:X-Forwarded-Proto} !=https
 RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [R=301,L]
 
 # Fichiers cachés (sauf .well-known, utile au certificat HTTPS)
@@ -13,3 +14,11 @@ RewriteRule "(^|/)\.(?!well-known/)" - [F]
 <FilesMatch "\.(sqlite.*|db|sql|log|ini|md|sh|bak|csv)$">
     Require all denied
 </FilesMatch>
+
+# Fichiers statiques : les pages PHP envoient déjà leurs propres en-têtes
+<IfModule mod_headers.c>
+    <FilesMatch "\.(css|js)$">
+        Header set X-Content-Type-Options "nosniff"
+        Header set Cache-Control "public, max-age=31536000, immutable"
+    </FilesMatch>
+</IfModule>

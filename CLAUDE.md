@@ -66,11 +66,13 @@ created_at, updated_at. Contraintes CHECK, index sur la date, migrations via `PR
 
 - CSRF et connexion vérifiés au même endroit, dans `public/index.php`, avant toute page.
 - `est_dev()` n'est vrai qu'en local (cli, cli-server), même si la configuration dit 'dev'.
+- Page `diagnostic` : contrôles du serveur à lancer après chaque mise en ligne.
 - Tentatives de connexion dans `tentatives.sqlite`, séparé de la base comptable.
 
 ## Commandes
 - Mot de passe : `php bin/mot-de-passe.php`
 - Serveur : `php -S localhost:8000 -t public` (iPhone : `0.0.0.0:8000`)
+- Paquet FTP : `bin/paquet.sh` (tests, CSS, puis `dist/`) ; jamais de config.php ni de base dedans.
 - Sauvegarde : `php bin/sauvegarde.php copie.sqlite` (VACUUM INTO, SQLite ≥ 3.27)
 - Tests : `php tests/lancer.php` (bases temporaires uniquement)
 - Données fictives : `php bin/donnees-test.php [--ecraser]`

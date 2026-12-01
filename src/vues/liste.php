@@ -132,6 +132,7 @@ $couleur = static fn (int $centimes): string => $centimes < 0 ? 'text-alerte' : 
         <button type="submit" class="min-h-11 cursor-pointer hover:text-texte">Télécharger une sauvegarde</button>
     </form>
     <a href="<?= e(url('import')) ?>" class="inline-flex min-h-11 items-center hover:text-texte">Importer un CSV</a>
+    <a href="<?= e(url('diagnostic')) ?>" class="inline-flex min-h-11 items-center hover:text-texte">Diagnostic</a>
 </div>
 
 <a href="<?= e(url('saisie')) ?>" class="bouton bouton-flottant">+ Ajouter</a>

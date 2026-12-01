@@ -6,6 +6,9 @@
 *.sqlite-*
 *.csv
 
+# Paquet de déploiement (bin/paquet.sh)
+/dist/
+
 # CLI Tailwind téléchargée par bin/css.sh
 /bin/tailwindcss-*
 

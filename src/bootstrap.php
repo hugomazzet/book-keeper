@@ -18,10 +18,13 @@ spl_autoload_register(static function (string $classe): void {
 date_default_timezone_set('Europe/Paris');
 mb_internal_encoding('UTF-8');
 error_reporting(E_ALL);
+umask(0077); // fichiers créés lisibles par le seul propriétaire
 
 // Aucune erreur affichée tant que la configuration n'est pas lue.
 ini_set('display_errors', '0');
 ini_set('log_errors', '1');
+// Pas d'arguments de fonctions (noms de clients…) dans le journal d'erreurs.
+ini_set('zend.exception_ignore_args', '1');
 
 if (!is_file(RACINE . '/config/config.php')) {
     http_response_code(500);
@@ -48,6 +51,13 @@ function config(string $cle): mixed
 function est_dev(): bool
 {
     return config('environnement') === 'dev' && in_array(PHP_SAPI, ['cli', 'cli-server'], true);
+}
+
+/** HTTPS, directement ou derrière le serveur mandataire de l'hébergeur. */
+function requete_https(): bool
+{
+    return !in_array(strtolower($_SERVER['HTTPS'] ?? ''), ['', 'off'], true)
+        || ($_SERVER['HTTP_X_FORWARDED_PROTO'] ?? '') === 'https';
 }
 
 /** Échappe un texte pour l'affichage HTML. À utiliser partout dans les vues. */
