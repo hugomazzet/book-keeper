@@ -1,0 +1,57 @@
+# Book Keeper
+
+Livre de recettes personnel d'un photographe micro-entrepreneur (micro-BNC et micro-BIC).
+Un seul utilisateur, saisie manuelle, usage sur Mac et iPhone. Tout est en français.
+
+## Stack (ne pas changer sans demander)
+- PHP 8.5 uniquement, natif, sans framework ni Composer. Local et production.
+- SQLite via PDO. Tailwind CSS v4 via la CLI autonome (`bin/css.sh`), ni Node.js ni CDN.
+- JavaScript natif, strict minimum. Exports CSV.
+- Production : Hostinger mutualisé Premium, sous-domaine, HTTPS, FTP.
+
+## Méthode
+- Avancer étape par étape ; l'utilisateur teste et valide avant l'étape suivante.
+- Claude gère les commits Git ; messages toujours en anglais. Signaler tout point risqué plutôt que l'appliquer.
+- Code simple, commenté, maintenable. Interface épurée, mobile d'abord.
+- La base de production n'est jamais touchée par le développement.
+- Les scripts de test refusent de tourner si `environnement` n'est pas `dev`.
+
+## Étapes
+1. Socle  2. Base, journal, données fictives  3. Connexion  4. Liste et totaux
+5. Saisie  6. Export CSV et sauvegarde  7. Import CSV  8. Sécurité, README, déploiement
+
+## Données
+Table `encaissements` : id, client, devis (facultatif), facture, date_encaissement (ISO),
+designation, categorie, regime, paiement, montant_centimes (entier non nul, négatif = remboursement),
+created_at, updated_at. Contraintes CHECK, index sur la date, migrations via `PRAGMA user_version`.
+- categorie : Prestation de service, Vente de marchandises. regime : BNC, BIC (indépendants).
+- paiement : Virement, Espèces, Chèque, Carte, Autre.
+- Listes définies à un seul endroit : `src/listes.php`.
+
+## Décisions validées
+- Totaux : BNC, BIC prestations, BIC ventes, total BIC, total général. Ils suivent les lignes
+  affichées, recherche comprise ; l'export aussi.
+- Table `journal` remplie par triggers SQLite (création, modification, suppression).
+- Bouton « Télécharger une sauvegarde » : copie cohérente de la base.
+- Import CSV tout ou rien, aperçu, doublons signalés, fichier analysé gardé côté serveur
+  (limite PHP de 1 000 champs par formulaire).
+- Blocage de connexion par IP avec délai progressif ; déconnexion après 60 min d'inactivité.
+- Recherche client insensible aux accents.
+- Base de production hors du dossier de l'application (ex. `/home/uXXX/book-keeper-donnees/`),
+  chemin défini dans le `config.php` du serveur, jamais renvoyé par FTP.
+- Catégorie « Vente de marchandises » conservée pour l'avenir (pas de vente aujourd'hui) ;
+  le total BIC ventes ne s'affiche que s'il n'est pas nul. Pas de registre des achats.
+
+## Export et import CSV
+- Export : `;`, UTF-8 avec BOM, JJ/MM/AAAA, virgule décimale.
+- Import : Client, Devis, Facture, Encaissement, Désignation, Catégorie, Paiement, Montant.
+  Régime absent : valeur par défaut, corrigeable ligne par ligne. Montants « 1 234,56 € », « -150,00 ».
+
+## Sécurité
+- `public/` seul dossier exposé ; base et configuration en dehors, plus .htaccess de blocage.
+- Hash password_hash dans la configuration, cookies HttpOnly/Secure/SameSite, CSRF partout,
+  requêtes préparées, échappement `e()` partout. CSP stricte : ni script ni style en ligne.
+
+## Commandes
+- Serveur : `php -S localhost:8000 -t public` (iPhone : `0.0.0.0:8000`)
+- CSS : `bin/css.sh` ou `bin/css.sh --watch`

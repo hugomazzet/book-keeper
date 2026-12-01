@@ -1,0 +1,39 @@
+/* Source CSS. Compiler avec bin/css.sh. */
+@import "tailwindcss" source(none);
+@source "../src/vues";
+@source "../public/assets/app.js";
+
+/* Couleurs de l'application : le seul endroit où les changer. */
+@theme {
+    --color-fond: #f6f5f2;
+    --color-carte: #ffffff;
+    --color-trait: #e4e1da;
+    --color-texte: #1f1d1a;
+    --color-discret: #6b665d;
+    --color-accent: #1d6b54;
+}
+
+@layer base {
+    /* Mode sombre automatique, selon le réglage de l'appareil */
+    @media (prefers-color-scheme: dark) {
+        :root {
+            --color-fond: #161513;
+            --color-carte: #201f1c;
+            --color-trait: #37342f;
+            --color-texte: #f0eee9;
+            --color-discret: #a8a298;
+            --color-accent: #6cc7a8;
+        }
+    }
+
+    body {
+        @apply min-h-dvh bg-fond text-texte antialiased;
+        padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+    }
+}
+
+@layer components {
+    .carte {
+        @apply rounded-2xl border border-trait bg-carte p-5 sm:p-8;
+    }
+}

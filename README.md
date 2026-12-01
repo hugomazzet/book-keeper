@@ -1,0 +1,22 @@
+# Book Keeper
+
+Livre de recettes personnel. PHP 8.5, SQLite, Tailwind CSS v4.
+
+## Installation locale
+
+```sh
+brew install php@8.5 && brew link --force php@8.5
+cp config/config.example.php config/config.php
+bin/css.sh
+php -S localhost:8000 -t public
+```
+
+Depuis l'iPhone (même Wi-Fi) : `php -S 0.0.0.0:8000 -t public`, puis
+`http://<IP du Mac>:8000`. L'IP s'affiche avec `ipconfig getifaddr en0`.
+
+## CSS
+
+`bin/css.sh` compile une fois, `bin/css.sh --watch` recompile à chaque modification.
+Le CSS compilé est versionné. La CLI Tailwind est téléchargée au premier lancement.
+
+Mot de passe, déploiement et sauvegarde : complétés aux étapes correspondantes.

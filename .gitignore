@@ -1,0 +1,15 @@
+# Configuration réelle et données : jamais dans Git
+/config/config.php
+/data/*
+!/data/.htaccess
+*.sqlite
+*.sqlite-*
+*.csv
+
+# CLI Tailwind téléchargée par bin/css.sh
+/bin/tailwindcss-*
+
+.DS_Store
+.vscode/
+.idea/
+.claude/settings.local.json

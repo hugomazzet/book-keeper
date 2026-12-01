@@ -1,0 +1,102 @@
+<?php
+// Démarrage commun à toutes les pages et à tous les scripts de bin/.
+
+declare(strict_types=1);
+
+const RACINE = __DIR__ . '/..';
+
+date_default_timezone_set('Europe/Paris');
+mb_internal_encoding('UTF-8');
+error_reporting(E_ALL);
+
+// Aucune erreur affichée tant que la configuration n'est pas lue.
+ini_set('display_errors', '0');
+ini_set('log_errors', '1');
+
+if (!is_file(RACINE . '/config/config.php')) {
+    http_response_code(500);
+    exit("Configuration absente : copier config/config.example.php en config/config.php.\n");
+}
+
+/** Lit une valeur de config/config.php. Une clé absente est une erreur. */
+function config(string $cle): mixed
+{
+    static $valeurs = null;
+    $valeurs ??= require RACINE . '/config/config.php';
+
+    if (!array_key_exists($cle, $valeurs)) {
+        throw new RuntimeException("Clé de configuration absente : $cle");
+    }
+    return $valeurs[$cle];
+}
+
+/** Vrai seulement si l'environnement est explicitement 'dev'. */
+function est_dev(): bool
+{
+    return config('environnement') === 'dev';
+}
+
+/** Échappe un texte pour l'affichage HTML. À utiliser partout dans les vues. */
+function e(string|int|null $texte): string
+{
+    return htmlspecialchars((string) $texte, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
+}
+
+/** Adresse d'une page de l'application, ex. url('liste', ['annee' => 2026]). */
+function url(string $page, array $parametres = []): string
+{
+    return 'index.php?' . http_build_query(['page' => $page] + $parametres);
+}
+
+/** Adresse d'un fichier de assets/, avec sa date pour contourner le cache. */
+function asset(string $fichier): string
+{
+    $chemin = dirname($_SERVER['SCRIPT_FILENAME']) . '/assets/' . $fichier;
+    return 'assets/' . $fichier . '?v=' . (@filemtime($chemin) ?: '0');
+}
+
+/** Affiche une vue de src/vues dans le gabarit commun. */
+function afficher(string $vue, array $donnees = [], string $titre = ''): void
+{
+    $rendu = static function (string $__fichier, array $__donnees): string {
+        extract($__donnees, EXTR_SKIP);
+        ob_start();
+        require $__fichier;
+        return (string) ob_get_clean();
+    };
+
+    $contenu = $rendu(RACINE . "/src/vues/$vue.php", $donnees);
+    echo $rendu(RACINE . '/src/vues/gabarit.php', ['contenu' => $contenu, 'titre' => $titre]);
+}
+
+if (est_dev()) {
+    ini_set('display_errors', '1');
+}
+ini_set('error_log', config('dossier_prive') . '/erreurs.log');
+
+// Un avertissement PHP devient une exception : rien ne passe inaperçu.
+set_error_handler(static function (int $niveau, string $message, string $fichier, int $ligne): bool {
+    if (!(error_reporting() & $niveau)) {
+        return false; // erreur volontairement masquée avec @
+    }
+    throw new ErrorException($message, 0, $niveau, $fichier, $ligne);
+});
+
+set_exception_handler(static function (Throwable $erreur): void {
+    error_log((string) $erreur);
+
+    if (PHP_SAPI === 'cli') {
+        fwrite(STDERR, $erreur->getMessage() . "\n");
+        exit(1);
+    }
+    while (ob_get_level() > 0) {
+        ob_end_clean();
+    }
+    http_response_code(500);
+    if (est_dev()) {
+        echo '<pre>' . e((string) $erreur) . '</pre>';
+    } else {
+        echo '<!doctype html><meta charset="utf-8"><title>Erreur</title>'
+           . '<p>Une erreur est survenue. Aucun détail n\'est affiché ; voir le journal d\'erreurs.</p>';
+    }
+});
