@@ -4,7 +4,7 @@
 declare(strict_types=1);
 
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
-    rediriger('accueil');
+    rediriger('liste');
 }
 Auth::deconnecter();
 rediriger('connexion');

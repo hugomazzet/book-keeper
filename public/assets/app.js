@@ -1,6 +1,9 @@
 // JavaScript de l'application : strict minimum, sans dépendance.
 'use strict';
 
-// Provisoire (étape 1) : vérifie que le script est chargé.
-const temoin = document.querySelector('[data-test-js]');
-if (temoin) temoin.textContent = 'chargé';
+// Filtres : changer une liste déroulante envoie le formulaire.
+for (const formulaire of document.querySelectorAll('[data-envoi-auto]')) {
+    for (const liste of formulaire.querySelectorAll('select')) {
+        liste.addEventListener('change', () => formulaire.requestSubmit());
+    }
+}

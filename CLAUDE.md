@@ -36,7 +36,8 @@ created_at, updated_at. Contraintes CHECK, index sur la date, migrations via `PR
 - Import CSV tout ou rien, aperçu, doublons signalés, fichier analysé gardé côté serveur
   (limite PHP de 1 000 champs par formulaire).
 - Blocage de connexion par IP avec délai progressif ; déconnexion après 60 min d'inactivité.
-- Recherche client insensible aux accents.
+- Recherche client insensible aux accents, faite en PHP (`Filtre`) ; l'export réutilise `Filtre`.
+- Liste groupée par mois avec sous-total ; période par défaut : année en cours.
 - Base de production hors du dossier de l'application (ex. `/home/uXXX/book-keeper-donnees/`),
   chemin défini dans le `config.php` du serveur, jamais renvoyé par FTP.
 - Catégorie « Vente de marchandises » conservée pour l'avenir (pas de vente aujourd'hui) ;

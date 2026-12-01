@@ -19,7 +19,7 @@ if (!est_dev()) {
 
 // Seules les pages de ces listes peuvent être chargées.
 const PAGES_PUBLIQUES = ['connexion'];
-const PAGES           = ['accueil', 'deconnexion'];
+const PAGES           = ['liste', 'deconnexion'];
 
 $methode = $_SERVER['REQUEST_METHOD'];
 if (!in_array($methode, ['GET', 'HEAD', 'POST'], true)) {
@@ -29,7 +29,7 @@ if (!in_array($methode, ['GET', 'HEAD', 'POST'], true)) {
 
 Auth::demarrer();
 
-$page = $_GET['page'] ?? 'accueil';
+$page = $_GET['page'] ?? 'liste';
 $page = is_string($page) ? $page : '';
 
 // 1. Sans connexion, seules les pages publiques sont accessibles.

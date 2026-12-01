@@ -13,6 +13,7 @@
     --color-accent: #1d6b54;
     --color-sur-accent: #ffffff;
     --color-alerte: #b3261e;
+    --color-bic: #7a4d0b;
 }
 
 @layer base {
@@ -27,6 +28,7 @@
             --color-accent: #6cc7a8;
             --color-sur-accent: #10231c;
             --color-alerte: #ff9b91;
+            --color-bic: #e9b872;
         }
     }
 
@@ -50,5 +52,23 @@
     .bouton {
         @apply min-h-12 cursor-pointer rounded-xl bg-accent px-5 font-medium text-sur-accent
                hover:opacity-90 focus-visible:ring-2 focus-visible:ring-accent/40;
+    }
+
+    /* Liste déroulante avec son chevron */
+    .selection {
+        @apply relative;
+        select { @apply appearance-none truncate pr-10; }
+        svg { @apply pointer-events-none absolute top-1/2 right-3 size-5 -translate-y-1/2 text-discret; }
+    }
+
+    .total {
+        @apply rounded-2xl border border-trait bg-carte p-4;
+        dt { @apply text-sm text-discret; }
+        dd { @apply font-semibold tabular-nums; }
+        dd.detail { @apply mt-0.5 text-xs font-normal text-discret; }
+    }
+
+    .pastille {
+        @apply rounded-full px-2 py-0.5 text-xs font-medium;
     }
 }

@@ -7,6 +7,8 @@
 
 declare(strict_types=1);
 
-const CATEGORIES = ['Prestation de service', 'Vente de marchandises'];
+const CATEGORIE_VENTE = 'Vente de marchandises';
+
+const CATEGORIES = ['Prestation de service', CATEGORIE_VENTE];
 const REGIMES    = ['BNC', 'BIC'];
 const PAIEMENTS  = ['Virement', 'Espèces', 'Chèque', 'Carte', 'Autre'];

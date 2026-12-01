@@ -13,7 +13,7 @@
 <body>
     <header class="border-b border-trait bg-carte">
         <div class="mx-auto flex max-w-5xl items-center justify-between px-4 py-4">
-            <a href="<?= e(url('accueil')) ?>" class="text-lg font-semibold tracking-tight">Book Keeper</a>
+            <a href="<?= e(url('liste')) ?>" class="text-lg font-semibold tracking-tight">Book Keeper</a>
             <div class="flex items-center gap-3">
                 <?php if (est_dev()): ?>
                     <span class="rounded-full bg-accent/10 px-3 py-1 text-xs font-medium text-accent">Développement</span>
