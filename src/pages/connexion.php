@@ -17,7 +17,4 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     http_response_code(403);
 }
 
-$message = $_SESSION['message'] ?? null;
-unset($_SESSION['message']);
-
-afficher('connexion', ['erreur' => $erreur, 'message' => $message], 'Connexion');
+afficher('connexion', ['erreur' => $erreur, 'message' => message_unique()], 'Connexion');

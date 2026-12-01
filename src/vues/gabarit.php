@@ -27,7 +27,7 @@
             </div>
         </div>
     </header>
-    <main class="mx-auto max-w-5xl px-4 py-6">
+    <main class="mx-auto max-w-5xl px-4 pt-6 pb-28">
         <?= $contenu ?>
     </main>
 </body>

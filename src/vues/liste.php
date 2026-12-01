@@ -1,5 +1,6 @@
 <?php
 /**
+ * @var ?string $message
  * @var Filtre $filtre
  * @var int[] $annees
  * @var int $nombre
@@ -12,6 +13,10 @@ $option  = static function (string $valeur, string $libelle, string $choisie): s
 };
 $couleur = static fn (int $centimes): string => $centimes < 0 ? 'text-alerte' : '';
 ?>
+<?php if ($message !== null): ?>
+    <p role="status" class="mb-4 rounded-xl bg-accent/10 px-4 py-3 text-sm text-accent wrap-anywhere"><?= e($message) ?></p>
+<?php endif ?>
+
 <form method="get" action="index.php" data-envoi-auto class="grid grid-cols-2 gap-3 sm:grid-cols-[9rem_13rem_1fr_auto]">
     <input type="hidden" name="page" value="liste">
 
@@ -91,7 +96,8 @@ $couleur = static fn (int $centimes): string => $centimes < 0 ? 'text-alerte' : 
         <ul class="mt-2 divide-y divide-trait overflow-hidden rounded-2xl border border-trait bg-carte">
             <?php foreach ($lignes as $l): ?>
                 <?php $rembourse = $l['montant_centimes'] < 0 ?>
-                <li class="flex items-start justify-between gap-4 px-4 py-3 sm:px-5 <?= $rembourse ? 'bg-alerte/5' : '' ?>">
+                <li class="<?= $rembourse ? 'bg-alerte/5' : '' ?>">
+                <a href="<?= e(url('saisie', ['id' => $l['id']])) ?>" class="flex items-start justify-between gap-4 px-4 py-3 hover:bg-texte/5 sm:px-5">
                     <div class="min-w-0">
                         <p class="font-medium wrap-anywhere"><?= e($l['client']) ?></p>
                         <p class="text-sm wrap-anywhere"><?= e($l['designation']) ?></p>
@@ -108,8 +114,11 @@ $couleur = static fn (int $centimes): string => $centimes < 0 ? 'text-alerte' : 
                             <span class="pastille <?= $l['regime'] === 'BIC' ? 'bg-bic/10 text-bic' : 'bg-accent/10 text-accent' ?>"><?= e($l['regime']) ?></span>
                         </p>
                     </div>
+                </a>
                 </li>
             <?php endforeach ?>
         </ul>
     </section>
 <?php endforeach ?>
+
+<a href="<?= e(url('saisie')) ?>" class="bouton bouton-flottant">+ Ajouter</a>

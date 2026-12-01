@@ -19,7 +19,7 @@ if (!est_dev()) {
 
 // Seules les pages de ces listes peuvent être chargées.
 const PAGES_PUBLIQUES = ['connexion'];
-const PAGES           = ['liste', 'deconnexion'];
+const PAGES           = ['liste', 'saisie', 'suppression', 'deconnexion'];
 
 $methode = $_SERVER['REQUEST_METHOD'];
 if (!in_array($methode, ['GET', 'HEAD', 'POST'], true)) {
@@ -34,6 +34,9 @@ $page = is_string($page) ? $page : '';
 
 // 1. Sans connexion, seules les pages publiques sont accessibles.
 if (!Auth::connecte() && !in_array($page, PAGES_PUBLIQUES, true)) {
+    if ($methode === 'POST') {
+        $_SESSION['message'] = 'Session expirée : rien n\'a été enregistré. Reconnecte-toi.';
+    }
     rediriger('connexion');
 }
 

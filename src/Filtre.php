@@ -58,6 +58,25 @@ final class Filtre
         return [sprintf('%04d-%02d-01', $this->annee, $debut), $dernier->format('Y-m-d')];
     }
 
+    /** Vrai si cet encaissement apparaît dans la liste filtrée. */
+    public function contient(array $encaissement): bool
+    {
+        $bornes = $this->bornes();
+        $date   = $encaissement['date_encaissement'];
+        return ($bornes === null || ($date >= $bornes[0] && $date <= $bornes[1]))
+            && $this->accepteClient($encaissement['client']);
+    }
+
+    /** Le filtre sous forme de paramètres d'adresse. */
+    public function parametres(): array
+    {
+        return array_filter([
+            'annee'   => $this->annee === null ? 'toutes' : (string) $this->annee,
+            'periode' => $this->periode,
+            'client'  => $this->recherche,
+        ], static fn (string $v): bool => $v !== '');
+    }
+
     /** Vrai si tous les mots cherchés figurent dans le nom du client. */
     public function accepteClient(string $client): bool
     {

@@ -46,6 +46,10 @@ created_at, updated_at. Contraintes CHECK, index sur la date, migrations via `PR
 - En production, base absente = erreur ; création seulement si `creer_base` vaut true.
 - SQLite de l'hébergeur peut être ancien : ni STRICT, ni RETURNING, ni `->>`.
 
+- Saisie : montant sans signe + interrupteur Remboursement ; régime sans valeur par défaut ;
+  date future refusée ; jeton `envoi` contre le double appui ; `version` (updated_at) contre les
+  modifications simultanées. `Validation` sert aussi à l'import.
+
 ## Export et import CSV
 - Export : `;`, UTF-8 avec BOM, JJ/MM/AAAA, virgule décimale.
 - Import : Client, Devis, Facture, Encaissement, Désignation, Catégorie, Paiement, Montant.

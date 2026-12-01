@@ -69,6 +69,14 @@ function rediriger(string $page, array $parametres = []): never
     exit;
 }
 
+/** Message à afficher une seule fois, déposé avant une redirection. */
+function message_unique(): ?string
+{
+    $message = $_SESSION['message'] ?? null;
+    unset($_SESSION['message']);
+    return $message;
+}
+
 /** Adresse d'un fichier de assets/, avec sa date pour contourner le cache. */
 function asset(string $fichier): string
 {

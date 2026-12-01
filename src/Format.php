@@ -18,6 +18,12 @@ final class Format
         return ($centimes < 0 ? "\u{2212}" : '') . $entiers . sprintf(',%02d', $absolu % 100) . "\u{00A0}€";
     }
 
+    /** 123456 → « 1234,56 », pour un champ de saisie */
+    public static function montantSaisi(int $centimes): string
+    {
+        return sprintf('%d,%02d', intdiv($centimes, 100), $centimes % 100);
+    }
+
     /** 2026-03-09 → 09/03/2026 */
     public static function date(string $iso): string
     {
