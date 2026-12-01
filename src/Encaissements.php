@@ -34,6 +34,21 @@ final class Encaissements
         return (int) $this->base->lastInsertId();
     }
 
+    /** Ajoute plusieurs encaissements validés : tous, ou aucun en cas d'erreur. */
+    public function importer(array $liste): void
+    {
+        $this->base->beginTransaction();
+        try {
+            foreach ($liste as $e) {
+                $this->ajouter($e);
+            }
+            $this->base->commit();
+        } catch (Throwable $erreur) {
+            $this->base->rollBack();
+            throw $erreur;
+        }
+    }
+
     /** Encaissement portant cet identifiant (issu de l'adresse de la page), ou null. */
     public function trouver(mixed $id): ?array
     {

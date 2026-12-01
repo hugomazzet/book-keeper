@@ -97,7 +97,7 @@ $liste = static function (string $nom, array $options) use ($champs): string {
             <span id="titre-regime" class="etiquette">Régime</span>
             <div class="mt-2 grid grid-cols-2 gap-2">
                 <?php foreach (REGIMES as $regime): ?>
-                    <label class="flex min-h-12 cursor-pointer items-center justify-center rounded-xl border border-trait font-medium has-checked:border-accent has-checked:bg-accent/10 has-checked:text-accent has-focus-visible:ring-2 has-focus-visible:ring-accent/40">
+                    <label class="choix min-h-12">
                         <input type="radio" name="regime" value="<?= e($regime) ?>" required class="sr-only" <?= $regime === $champs['regime'] ? 'checked' : '' ?>>
                         <?= e($regime) ?>
                     </label>

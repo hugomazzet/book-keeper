@@ -64,6 +64,13 @@
         @apply text-sm font-medium;
     }
 
+    /* Bouton radio présenté comme un bouton */
+    .choix {
+        @apply relative flex cursor-pointer items-center justify-center rounded-xl border border-trait font-medium
+               has-checked:border-accent has-checked:bg-accent/10 has-checked:text-accent
+               has-focus-visible:ring-2 has-focus-visible:ring-accent/40;
+    }
+
     .interrupteur {
         @apply relative h-7 w-12 shrink-0 cursor-pointer appearance-none rounded-full bg-trait transition-colors
                checked:bg-alerte focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent;

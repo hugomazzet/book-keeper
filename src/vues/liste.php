@@ -126,9 +126,12 @@ $couleur = static fn (int $centimes): string => $centimes < 0 ? 'text-alerte' : 
     </section>
 <?php endforeach ?>
 
-<form method="post" action="<?= e(url('sauvegarde')) ?>" class="mt-10">
-    <?= Csrf::champ() ?>
-    <button type="submit" class="min-h-11 cursor-pointer px-1 text-sm text-discret hover:text-texte">Télécharger une sauvegarde</button>
-</form>
+<div class="mt-10 grid justify-items-start px-1 text-sm text-discret">
+    <form method="post" action="<?= e(url('sauvegarde')) ?>">
+        <?= Csrf::champ() ?>
+        <button type="submit" class="min-h-11 cursor-pointer hover:text-texte">Télécharger une sauvegarde</button>
+    </form>
+    <a href="<?= e(url('import')) ?>" class="inline-flex min-h-11 items-center hover:text-texte">Importer un CSV</a>
+</div>
 
 <a href="<?= e(url('saisie')) ?>" class="bouton bouton-flottant">+ Ajouter</a>

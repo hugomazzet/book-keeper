@@ -55,7 +55,9 @@ created_at, updated_at. Contraintes CHECK, index sur la date, migrations via `PR
   commençant par = + - @ précédé d'une apostrophe (à retirer à l'import).
 - Export : `;`, UTF-8 avec BOM, JJ/MM/AAAA, virgule décimale.
 - Import : Client, Devis, Facture, Encaissement, Désignation, Catégorie, Paiement, Montant.
-  Régime absent : valeur par défaut, corrigeable ligne par ligne. Montants « 1 234,56 € », « -150,00 ».
+  Dates JJ/MM/AAAA ou « 7 janvier 2026 » ; « Virement (Banque) » devient Virement (signalé à l'aperçu).
+  400 lignes maximum par fichier ; lignes de total ignorées ; doublons déjà en base ignorés par défaut.
+  Régime absent : valeur par défaut (BIC), corrigeable ligne par ligne. Montants « 1 234,56 € », « -150,00 ».
 
 ## Sécurité
 - `public/` seul dossier exposé ; base et configuration en dehors, plus .htaccess de blocage.
