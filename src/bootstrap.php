@@ -69,6 +69,16 @@ function rediriger(string $page, array $parametres = []): never
     exit;
 }
 
+/** Envoie un fichier à télécharger et arrête le script. Nom en ASCII uniquement. */
+function telecharger(string $nom, string $type, string $contenu): never
+{
+    header("Content-Type: $type");
+    header('Content-Disposition: attachment; filename="' . $nom . '"');
+    header('Content-Length: ' . strlen($contenu));
+    echo $contenu;
+    exit;
+}
+
 /** Message à afficher une seule fois, déposé avant une redirection. */
 function message_unique(): ?string
 {

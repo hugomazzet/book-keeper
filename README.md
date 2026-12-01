@@ -34,4 +34,16 @@ Changer le mot de passe ferme toutes les sessions ouvertes.
 
 Bloqué après trop d'essais ? Attendre, ou supprimer `tentatives.sqlite` du dossier privé.
 
-Déploiement et sauvegarde : complétés aux étapes correspondantes.
+## Sauvegarde
+
+Le bouton « Télécharger une sauvegarde », en bas de la liste, donne une copie complète
+de la base (encaissements et journal) au format SQLite. À faire au moins une fois par mois,
+et avant chaque mise à jour ou import. Ne pas copier le fichier de la base par FTP pendant
+que l'application est utilisée : la copie pourrait être incomplète.
+
+En ligne de commande : `php bin/sauvegarde.php /chemin/copie.sqlite`
+
+Restaurer : mettre de côté la base actuelle (la renommer, sans la supprimer), puis envoyer
+la sauvegarde à sa place, sous le même nom. Vérifier ensuite les totaux dans l'application.
+
+Déploiement : complétés aux étapes correspondantes.

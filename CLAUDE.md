@@ -51,6 +51,8 @@ created_at, updated_at. Contraintes CHECK, index sur la date, migrations via `PR
   modifications simultanées. `Validation` sert aussi à l'import.
 
 ## Export et import CSV
+- Export : mêmes colonnes que l'ancien fichier Numbers plus Régime, ordre chronologique. Texte
+  commençant par = + - @ précédé d'une apostrophe (à retirer à l'import).
 - Export : `;`, UTF-8 avec BOM, JJ/MM/AAAA, virgule décimale.
 - Import : Client, Devis, Facture, Encaissement, Désignation, Catégorie, Paiement, Montant.
   Régime absent : valeur par défaut, corrigeable ligne par ligne. Montants « 1 234,56 € », « -150,00 ».
@@ -67,6 +69,7 @@ created_at, updated_at. Contraintes CHECK, index sur la date, migrations via `PR
 ## Commandes
 - Mot de passe : `php bin/mot-de-passe.php`
 - Serveur : `php -S localhost:8000 -t public` (iPhone : `0.0.0.0:8000`)
+- Sauvegarde : `php bin/sauvegarde.php copie.sqlite` (VACUUM INTO, SQLite ≥ 3.27)
 - Tests : `php tests/lancer.php` (bases temporaires uniquement)
 - Données fictives : `php bin/donnees-test.php [--ecraser]`
 - CSS : `bin/css.sh` ou `bin/css.sh --watch`
