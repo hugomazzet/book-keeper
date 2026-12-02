@@ -135,3 +135,7 @@ Vérifier une sauvegarde sur le Mac :
 ```sh
 sqlite3 copie.sqlite "PRAGMA integrity_check; SELECT COUNT(*) FROM encaissements"
 ```
+
+## Licence
+
+MIT, voir [LICENSE](LICENSE).
