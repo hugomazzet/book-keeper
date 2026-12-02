@@ -56,16 +56,10 @@ $couleur = static fn (int $centimes): string => $centimes < 0 ? 'text-alerte' : 
 </form>
 
 <section class="mt-6" aria-label="Totaux">
-    <div class="flex items-center justify-between gap-4">
-        <h1 class="text-sm text-discret wrap-anywhere">
-            <?= e($filtre->libelle()) ?><?= $filtre->recherche !== '' ? ' · « ' . e($filtre->recherche) . ' »' : '' ?>
-            · <?= e($nombre) ?> encaissement<?= $nombre > 1 ? 's' : '' ?>
-        </h1>
-        <?php if ($nombre > 0): ?>
-            <a href="<?= e(url('export', $filtre->parametres())) ?>" class="inline-flex min-h-11 shrink-0 items-center text-sm font-medium text-accent hover:underline">Exporter en CSV</a>
-        <?php endif ?>
-    </div>
-    <dl class="mt-1 grid grid-cols-2 gap-3 sm:grid-cols-3">
+    <h1 class="text-sm text-discret wrap-anywhere">
+        <?= e($filtre->libelleComplet()) ?> · <?= e($nombre) ?> encaissement<?= $nombre > 1 ? 's' : '' ?>
+    </h1>
+    <dl class="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-3">
         <div class="total col-span-2 sm:order-last sm:col-span-1">
             <dt>Total général</dt>
             <dd class="text-2xl <?= $couleur($totaux['general']) ?>"><?= e(Format::euros($totaux['general'])) ?></dd>
@@ -126,13 +120,4 @@ $couleur = static fn (int $centimes): string => $centimes < 0 ? 'text-alerte' : 
     </section>
 <?php endforeach ?>
 
-<div class="mt-10 grid justify-items-start px-1 text-sm text-discret">
-    <form method="post" action="<?= e(url('sauvegarde')) ?>">
-        <?= Csrf::champ() ?>
-        <button type="submit" class="min-h-11 cursor-pointer hover:text-texte">Télécharger une sauvegarde</button>
-    </form>
-    <a href="<?= e(url('import')) ?>" class="inline-flex min-h-11 items-center hover:text-texte">Importer un CSV</a>
-    <a href="<?= e(url('diagnostic')) ?>" class="inline-flex min-h-11 items-center hover:text-texte">Diagnostic</a>
-</div>
-
-<a href="<?= e(url('saisie')) ?>" class="bouton bouton-flottant">+ Ajouter</a>
+<a href="<?= e(url('saisie')) ?>" class="bouton bouton-ajouter bouton-flottant xl:hidden"><?= Icone::svg('plus') ?>Ajouter</a>

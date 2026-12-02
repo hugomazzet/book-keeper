@@ -81,9 +81,58 @@
         &:checked::before { @apply translate-x-5; }
     }
 
+    .bouton-icone {
+        @apply inline-flex size-11 shrink-0 cursor-pointer items-center justify-center rounded-xl hover:bg-texte/5
+               focus-visible:ring-2 focus-visible:ring-accent/40;
+        svg { @apply size-6; }
+    }
+
+    /* Panneau gauche : colonne fixe sur grand écran, tiroir en dessous (popover natif) */
+    .menu {
+        @apply m-0 border-0 bg-transparent p-3 text-texte
+               lg:sticky lg:inset-auto lg:top-0 lg:block lg:h-auto lg:w-64 lg:shrink-0 lg:self-start lg:overflow-visible lg:px-4 lg:pt-6;
+
+        @media (width < 64rem) {
+            &:popover-open {
+                @apply fixed inset-y-0 right-auto left-0 h-dvh max-h-none w-72 max-w-[85vw] overflow-y-auto border-r border-trait bg-carte shadow-xl;
+                padding-top: calc(0.75rem + env(safe-area-inset-top));
+                padding-bottom: calc(0.75rem + env(safe-area-inset-bottom));
+                padding-left: calc(0.75rem + env(safe-area-inset-left));
+            }
+            &::backdrop { @apply bg-black/40; }
+        }
+    }
+
+    /* Panneau droit : colonne fixe sur très grand écran, petit menu « ⋯ » en dessous */
+    .actions {
+        @apply m-0 border-0 bg-transparent p-3 text-texte
+               xl:sticky xl:inset-auto xl:top-0 xl:block xl:h-auto xl:w-64 xl:shrink-0 xl:self-start xl:overflow-visible xl:px-4 xl:pt-6;
+
+        @media (width < 80rem) {
+            &:popover-open {
+                @apply fixed bottom-auto left-auto w-72 max-w-[85vw] rounded-2xl border border-trait bg-carte shadow-xl;
+                top: calc(4.25rem + env(safe-area-inset-top));
+                right: calc(0.75rem + env(safe-area-inset-right));
+            }
+            &::backdrop { @apply bg-black/20; }
+        }
+    }
+    .menu-lien {
+        @apply flex min-h-11 w-full cursor-pointer items-center gap-3 rounded-xl px-3 py-2 text-left text-sm font-medium hover:bg-texte/5
+               aria-[current]:bg-accent/10 aria-[current]:text-accent aria-disabled:cursor-default
+               aria-disabled:opacity-50 aria-disabled:hover:bg-transparent;
+        svg { @apply size-5 shrink-0; }
+    }
+
+    /* Action principale, la plus visible de la page */
+    .bouton-ajouter {
+        @apply inline-flex items-center justify-center gap-2 font-semibold;
+        svg { @apply size-5; }
+    }
+
     /* Toujours accessible au pouce sur iPhone */
     .bouton-flottant {
-        @apply fixed right-4 inline-flex items-center shadow-lg;
+        @apply fixed right-4 shadow-md; /* légère ombre : il passe au-dessus de la liste */
         bottom: calc(1rem + env(safe-area-inset-bottom));
     }
 

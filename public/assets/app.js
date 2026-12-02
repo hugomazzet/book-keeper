@@ -1,6 +1,15 @@
 // JavaScript de l'application : strict minimum, sans dépendance.
 'use strict';
 
+// Panneaux : un téléchargement ne change pas de page, il faut donc les refermer.
+for (const panneau of document.querySelectorAll('#menu, #actions')) {
+    panneau.addEventListener('click', (evenement) => {
+        if (evenement.target.closest('a[href], [type="submit"]') && panneau.matches(':popover-open')) {
+            panneau.hidePopover();
+        }
+    });
+}
+
 // Filtres : changer une liste déroulante envoie le formulaire.
 for (const formulaire of document.querySelectorAll('[data-envoi-auto]')) {
     for (const liste of formulaire.querySelectorAll('select')) {

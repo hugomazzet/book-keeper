@@ -78,7 +78,7 @@ Disposition visée, où `uXXX` est l'identifiant du compte :
    Hostinger si elle est dans `public_html/`.
 6. **Première visite** : se connecter, ce qui crée la base. Remettre ensuite `creer_base` à `false`
    dans le `config.php` du serveur.
-7. **Contrôles** : ouvrir « Diagnostic », en bas de la liste. Tout doit être « OK ». Vérifier que
+7. **Contrôles** : ouvrir « Diagnostic », dans le menu. Tout doit être « OK ». Vérifier que
    l'adresse IP affichée est bien la sienne, sinon le blocage des tentatives porterait sur tout
    le monde à la fois.
 8. **Blocages** : ces adresses doivent donner une erreur 403 ou 404 :
@@ -117,7 +117,7 @@ faut restaurer le code **et** la sauvegarde.
 
 ## Sauvegarde
 
-Le bouton « Télécharger une sauvegarde », en bas de la liste, donne une copie complète
+Le bouton « Télécharger une sauvegarde », dans le menu, donne une copie complète
 de la base (encaissements et journal) au format SQLite. À faire au moins une fois par mois,
 et avant chaque mise à jour ou import. Ne pas copier le fichier de la base par FTP pendant
 que l'application est utilisée : la copie pourrait être incomplète.

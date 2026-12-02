@@ -50,6 +50,11 @@ created_at, updated_at. Contraintes CHECK, index sur la date, migrations via `PR
   date future refusée ; jeton `envoi` contre le double appui ; `version` (updated_at) contre les
   modifications simultanées. `Validation` sert aussi à l'import.
 
+- Panneau gauche (`src/vues/menu.php`) = navigation et outils globaux ; panneau droit
+  (`src/vues/actions/<vue>.php`) = actions de la vue ; sans fichier, colonne vide pour rester centré.
+  Gauche fixe dès 1 024 px (sinon burger), droit fixe dès 1 280 px (sinon « ⋯ ») ; `popover` natif.
+  « Ajouter » : bouton du panneau droit, flottant en dessous de 1 280 px.
+
 ## Export et import CSV
 - Export : mêmes colonnes que l'ancien fichier Numbers plus Régime, ordre chronologique. Texte
   commençant par = + - @ précédé d'une apostrophe (à retirer à l'import).

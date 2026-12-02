@@ -104,7 +104,10 @@ function asset(string $fichier): string
     return 'assets/' . $fichier . '?v=' . (@filemtime($chemin) ?: '0');
 }
 
-/** Affiche une vue de src/vues dans le gabarit commun. */
+/**
+ * Affiche une vue de src/vues dans le gabarit commun. Si src/vues/actions contient
+ * un fichier du même nom, il remplit le panneau droit (actions de cette vue).
+ */
 function afficher(string $vue, array $donnees = [], string $titre = ''): void
 {
     $rendu = static function (string $__fichier, array $__donnees): string {
@@ -115,7 +118,9 @@ function afficher(string $vue, array $donnees = [], string $titre = ''): void
     };
 
     $contenu = $rendu(RACINE . "/src/vues/$vue.php", $donnees);
-    echo $rendu(RACINE . '/src/vues/gabarit.php', ['contenu' => $contenu, 'titre' => $titre]);
+    $actions = RACINE . "/src/vues/actions/$vue.php";
+    $actions = is_file($actions) ? $rendu($actions, $donnees) : '';
+    echo $rendu(RACINE . '/src/vues/gabarit.php', ['contenu' => $contenu, 'titre' => $titre, 'actions' => $actions]);
 }
 
 if (est_dev()) {

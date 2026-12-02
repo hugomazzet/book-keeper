@@ -100,6 +100,12 @@ final class Filtre
         return ucfirst(self::libellePeriode($this->periode)) . " $this->annee";
     }
 
+    /** La période, suivie de la recherche s'il y en a une. */
+    public function libelleComplet(): string
+    {
+        return $this->libelle() . ($this->recherche !== '' ? " · « $this->recherche »" : '');
+    }
+
     /** 't1' → 1er trimestre, 'm3' → mars */
     public static function libellePeriode(string $code): string
     {

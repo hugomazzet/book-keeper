@@ -1,0 +1,28 @@
+<?php
+// Icônes de l'application, dessinées au trait (24 × 24).
+
+declare(strict_types=1);
+
+final class Icone
+{
+    private const TRACES = [
+        'burger'      => 'M4 7h16M4 12h16M4 17h16',
+        'points'      => 'M5 12h.01M12 12h.01M19 12h.01',
+        'fermer'      => 'M6 6l12 12M18 6L6 18',
+        'plus'        => 'M12 5v14M5 12h14',
+        'liste'       => 'M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01',
+        'export'      => 'M12 4v11m0 0l-4-4m4 4l4-4M5 20h14',
+        'import'      => 'M12 15V4m0 0L8 8m4-4l4 4M5 20h14',
+        'sauvegarde'  => 'M4 5h16v4H4zM6 9v10h12V9M10 13h4',
+        'diagnostic'  => 'M3 12h4l3-8 4 16 3-8h4',
+        'deconnexion' => 'M14 4H6v16h8M10 12h10m0 0l-3-3m3 3l-3 3',
+    ];
+
+    /** Code SVG, purement décoratif : le texte ou aria-label porte le sens. */
+    public static function svg(string $nom): string
+    {
+        $epaisseur = $nom === 'points' ? '3' : '1.75';
+        return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="' . $epaisseur
+             . '" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="' . self::TRACES[$nom] . '"/></svg>';
+    }
+}
