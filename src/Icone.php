@@ -11,6 +11,7 @@ final class Icone
         'fermer'      => 'M6 6l12 12M18 6L6 18',
         'plus'        => 'M12 5v14M5 12h14',
         'liste'       => 'M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01',
+        'graphique'   => 'M3 20h18M6 16v-5M11 16V6M16 16v-8M21 16v-3',
         'export'      => 'M12 4v11m0 0l-4-4m4 4l4-4M5 20h14',
         'import'      => 'M12 15V4m0 0L8 8m4-4l4 4M5 20h14',
         'sauvegarde'  => 'M4 5h16v4H4zM6 9v10h12V9M10 13h4',

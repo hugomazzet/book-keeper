@@ -9,6 +9,7 @@ final class Format
         1 => 'janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet',
         'août', 'septembre', 'octobre', 'novembre', 'décembre',
     ];
+    public const MOIS_COURTS = [1 => 'janv.', 'févr.', 'mars', 'avr.', 'mai', 'juin', 'juil.', 'août', 'sept.', 'oct.', 'nov.', 'déc.'];
 
     /** 123456 → « 1 234,56 € » (espaces insécables, calcul sur des entiers). */
     public static function euros(int $centimes): string
@@ -16,6 +17,13 @@ final class Format
         $absolu  = abs($centimes);
         $entiers = number_format(intdiv($absolu, 100), 0, '', "\u{00A0}");
         return ($centimes < 0 ? "\u{2212}" : '') . $entiers . sprintf(',%02d', $absolu % 100) . "\u{00A0}€";
+    }
+
+    /** 123456 → « 1 235 € » : montant arrondi à l'euro, pour les graphiques */
+    public static function eurosArrondis(int $centimes): string
+    {
+        $euros = (int) round($centimes / 100);
+        return ($euros < 0 ? "\u{2212}" : '') . number_format(abs($euros), 0, '', "\u{00A0}") . "\u{00A0}€";
     }
 
     /** 123456 → « 1234,56 », pour un champ de saisie */

@@ -149,6 +149,21 @@ final class Encaissements
         return $annees;
     }
 
+    /**
+     * Sommes encaissées par jour, remboursements déduits : ['2026-03-09' => 12345, …].
+     * @param ?string $regime 'BNC', 'BIC' ou null pour les deux
+     */
+    public function sommesParJour(?string $regime): array
+    {
+        $requete = $this->base->prepare(
+            'SELECT date_encaissement, SUM(montant_centimes) FROM encaissements'
+            . ($regime === null ? '' : ' WHERE regime = ?')
+            . ' GROUP BY date_encaissement ORDER BY date_encaissement'
+        );
+        $requete->execute($regime === null ? [] : [$regime]);
+        return array_map(intval(...), $requete->fetchAll(PDO::FETCH_KEY_PAIR));
+    }
+
     /** Totaux en centimes des encaissements donnés. */
     public static function totaux(array $encaissements): array
     {

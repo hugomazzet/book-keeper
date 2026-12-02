@@ -50,6 +50,8 @@ created_at, updated_at. Contraintes CHECK, index sur la date, migrations via `PR
   date future refusée ; jeton `envoi` contre le double appui ; `version` (updated_at) contre les
   modifications simultanées. `Validation` sert aussi à l'import.
 
+- Graphiques : SVG dessiné en PHP (`Graphique`, calculs dans `Statistiques`), sans bibliothèque
+  ni JS (CSP). CA net des remboursements ; 3 dernières années en courbes ; mois en cours en pointillé.
 - Panneau gauche (`src/vues/menu.php`) = navigation et outils globaux ; panneau droit
   (`src/vues/actions/<vue>.php`) = actions de la vue ; sans fichier, colonne vide pour rester centré.
   Gauche fixe dès 1 024 px (sinon burger), droit fixe dès 1 280 px (sinon « ⋯ ») ; `popover` natif.

@@ -68,7 +68,8 @@
     .choix {
         @apply relative flex cursor-pointer items-center justify-center rounded-xl border border-trait font-medium
                has-checked:border-accent has-checked:bg-accent/10 has-checked:text-accent
-               has-focus-visible:ring-2 has-focus-visible:ring-accent/40;
+               has-focus-visible:ring-2 has-focus-visible:ring-accent/40
+               aria-[current]:border-accent aria-[current]:bg-accent/10 aria-[current]:text-accent;
     }
 
     .interrupteur {
@@ -148,6 +149,41 @@
         dt { @apply text-sm text-discret; }
         dd { @apply font-semibold tabular-nums; }
         dd.detail { @apply mt-0.5 text-xs font-normal text-discret; }
+    }
+
+    /* Graphiques SVG (src/Graphique.php) : couleurs par classes, donc mode sombre automatique */
+    .carte-graphique {
+        @apply rounded-2xl border border-trait bg-carte p-4 sm:p-5;
+    }
+    .graphique {
+        @apply block h-auto w-full fill-discret text-xs;
+        .grille { @apply stroke-trait; }
+        .axe { @apply stroke-discret/60; }
+        .valeur { @apply fill-texte font-semibold; }
+        .barre { @apply fill-discret/35; }
+        .repere { @apply stroke-bic; stroke-dasharray: 4 4; }
+        .repere-texte { @apply fill-bic; }
+        polyline { @apply fill-none; stroke-width: 2.5; stroke-linejoin: round; stroke-linecap: round; }
+        circle { @apply stroke-carte; stroke-width: 1.5; }
+        .serie-0 { @apply fill-accent stroke-accent; circle { @apply fill-accent; } }
+        .serie-1 { @apply stroke-discret; circle { @apply fill-discret; } }
+        .serie-2 { @apply stroke-discret/40; circle { @apply fill-discret/40; } }
+        .serie-0 polyline { stroke-width: 3; }
+        .serie-0 .provisoire { stroke-dasharray: 3 5; }
+        .serie-0 circle.provisoire { @apply fill-carte stroke-accent; stroke-dasharray: none; stroke-width: 2; }
+        .serie-0 circle, .serie-1 circle, .serie-2 circle { @apply stroke-carte; }
+    }
+    rect.serie-0 { @apply fill-accent; }
+    .legende {
+        @apply inline-block h-1 w-5 rounded-full;
+        &.legende-0 { @apply bg-accent; }
+        &.legende-1 { @apply bg-discret; }
+        &.legende-2 { @apply bg-discret/40; }
+    }
+
+    /* Meilleur montant d'un mois dans le tableau des graphiques */
+    .meilleur {
+        @apply inline-block rounded-full bg-accent/15 px-2 py-0.5 font-semibold text-accent;
     }
 
     .pastille {

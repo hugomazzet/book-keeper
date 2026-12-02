@@ -13,6 +13,7 @@ $actif = static fn (string ...$pages): string => in_array($page, $pages, true) ?
 
     <ul class="grid gap-1">
         <li><a class="menu-lien" href="<?= e(url('liste', $_SESSION['filtre'] ?? [])) ?>"<?= $actif('liste', 'saisie', 'suppression', 'import') ?>><?= Icone::svg('liste') ?>Encaissements</a></li>
+        <li><a class="menu-lien" href="<?= e(url('graphiques')) ?>"<?= $actif('graphiques') ?>><?= Icone::svg('graphique') ?>Graphiques</a></li>
     </ul>
 
     <ul class="mt-4 grid gap-1 border-t border-trait pt-4">
