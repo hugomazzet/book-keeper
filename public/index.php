@@ -27,7 +27,7 @@ if (!est_dev()) {
 
 // Seules les pages de ces listes peuvent être chargées.
 const PAGES_PUBLIQUES = ['connexion'];
-const PAGES           = ['liste', 'graphiques', 'saisie', 'suppression', 'export', 'import', 'sauvegarde', 'diagnostic', 'deconnexion'];
+const PAGES           = ['liste', 'graphiques', 'impression', 'saisie', 'suppression', 'export', 'import', 'sauvegarde', 'diagnostic', 'deconnexion'];
 
 $methode = $_SERVER['REQUEST_METHOD'];
 if (!in_array($methode, ['GET', 'HEAD', 'POST'], true)) {

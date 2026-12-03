@@ -12,6 +12,7 @@ final class Icone
         'plus'        => 'M12 5v14M5 12h14',
         'liste'       => 'M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01',
         'graphique'   => 'M3 20h18M6 16v-5M11 16V6M16 16v-8M21 16v-3',
+        'imprimer'    => 'M7 9V4h10v5M7 17H5a1 1 0 0 1-1-1v-6a1 1 0 0 1 1-1h14a1 1 0 0 1 1 1v6a1 1 0 0 1-1 1h-2M7 14h10v6H7z',
         'export'      => 'M12 4v11m0 0l-4-4m4 4l4-4M5 20h14',
         'import'      => 'M12 15V4m0 0L8 8m4-4l4 4M5 20h14',
         'sauvegarde'  => 'M4 5h16v4H4zM6 9v10h12V9M10 13h4',

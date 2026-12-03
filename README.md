@@ -103,7 +103,7 @@ Disposition visée, où `uXXX` est l'identifiant du compte :
 
 ## Mettre à jour
 
-1. Télécharger une sauvegarde depuis l'application.
+1. Télécharger une sauvegarde depuis l'application (menu « Sauvegarder »).
 2. `bin/paquet.sh`
 3. Envoyer `dist/public_html/`, `dist/src/` et `dist/bin/` en remplaçant les fichiers.
 4. Ouvrir « Diagnostic ».
@@ -117,7 +117,7 @@ faut restaurer le code **et** la sauvegarde.
 
 ## Sauvegarde
 
-Le bouton « Télécharger une sauvegarde », dans le menu, donne une copie complète
+Le bouton « Sauvegarder », dans le menu, donne une copie complète
 de la base (encaissements et journal) au format SQLite. À faire au moins une fois par mois,
 et avant chaque mise à jour ou import. Ne pas copier le fichier de la base par FTP pendant
 que l'application est utilisée : la copie pourrait être incomplète.

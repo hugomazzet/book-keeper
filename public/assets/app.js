@@ -1,6 +1,9 @@
 // JavaScript de l'application : strict minimum, sans dépendance.
 'use strict';
 
+// Version imprimable : bouton « Imprimer » (aucun script en ligne, CSP oblige).
+document.querySelector('[data-imprimer]')?.addEventListener('click', () => window.print());
+
 // Panneaux : un téléchargement ne change pas de page, il faut donc les refermer.
 for (const panneau of document.querySelectorAll('#menu, #actions')) {
     panneau.addEventListener('click', (evenement) => {

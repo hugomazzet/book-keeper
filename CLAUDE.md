@@ -32,7 +32,7 @@ created_at, updated_at. Contraintes CHECK, index sur la date, migrations via `PR
 - Totaux : BNC, BIC prestations, BIC ventes, total BIC, total général. Ils suivent les lignes
   affichées, recherche comprise ; l'export aussi.
 - Table `journal` remplie par triggers SQLite (création, modification, suppression).
-- Bouton « Télécharger une sauvegarde » : copie cohérente de la base.
+- Bouton « Sauvegarder » (menu gauche) : copie cohérente de la base, téléchargée.
 - Import CSV tout ou rien, aperçu, doublons signalés, fichier analysé gardé côté serveur
   (limite PHP de 1 000 champs par formulaire).
 - Blocage de connexion par IP avec délai progressif ; déconnexion après 60 min d'inactivité.
@@ -52,6 +52,8 @@ created_at, updated_at. Contraintes CHECK, index sur la date, migrations via `PR
 
 - Graphiques : SVG dessiné en PHP (`Graphique`, calculs dans `Statistiques`), sans bibliothèque
   ni JS (CSP). CA net des remboursements ; 3 dernières années en courbes ; mois en cours en pointillé.
+- Version imprimable (`impression`) : lignes de la liste (filtre compris) en ordre chronologique,
+  groupées par mois, totaux BNC/BIC/général ; impression ou PDF via le navigateur, sans PDF côté serveur.
 - Panneau gauche (`src/vues/menu.php`) = navigation et outils globaux ; panneau droit
   (`src/vues/actions/<vue>.php`) = actions de la vue ; sans fichier, colonne vide pour rester centré.
   Gauche fixe dès 1 024 px (sinon burger), droit fixe dès 1 280 px (sinon « ⋯ ») ; `popover` natif.

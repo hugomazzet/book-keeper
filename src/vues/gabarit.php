@@ -12,7 +12,7 @@
 </head>
 <?php $cadre = 'mx-auto max-w-5xl' . (Auth::connecte() ? ' lg:max-w-360' : '') ?>
 <body>
-    <header class="border-b border-trait bg-carte">
+    <header class="print:hidden border-b border-trait bg-carte">
         <div class="<?= $cadre ?> flex min-h-16 items-center justify-between px-4 py-2">
             <div class="flex items-center gap-1">
                 <?php if (Auth::connecte()): ?>
@@ -32,14 +32,14 @@
     </header>
     <div class="<?= $cadre ?> <?= Auth::connecte() ? 'lg:flex' : '' ?>">
         <?php if (Auth::connecte()) { require __DIR__ . '/menu.php'; } ?>
-        <main class="mx-auto min-w-0 max-w-5xl flex-1 px-4 pt-6 pb-28">
+        <main class="mx-auto min-w-0 max-w-5xl flex-1 px-4 pt-6 pb-28 print:max-w-none print:p-0">
             <?= $contenu ?>
         </main>
         <?php if ($actions !== ''): ?>
             <aside id="actions" popover class="actions" aria-label="Actions"><?= $actions ?></aside>
         <?php elseif (Auth::connecte()): ?>
             <?php // Colonne vide de la largeur du panneau droit : le contenu reste centré. ?>
-            <div class="hidden w-64 shrink-0 xl:block"></div>
+            <div class="hidden w-64 shrink-0 xl:block print:hidden"></div>
         <?php endif ?>
     </div>
 </body>

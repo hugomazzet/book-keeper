@@ -12,7 +12,7 @@ $actif = static fn (string ...$pages): string => in_array($page, $pages, true) ?
     </div>
 
     <ul class="grid gap-1">
-        <li><a class="menu-lien" href="<?= e(url('liste', $_SESSION['filtre'] ?? [])) ?>"<?= $actif('liste', 'saisie', 'suppression', 'import') ?>><?= Icone::svg('liste') ?>Encaissements</a></li>
+        <li><a class="menu-lien" href="<?= e(url('liste', $_SESSION['filtre'] ?? [])) ?>"<?= $actif('liste', 'saisie', 'suppression', 'import', 'impression') ?>><?= Icone::svg('liste') ?>Encaissements</a></li>
         <li><a class="menu-lien" href="<?= e(url('graphiques')) ?>"<?= $actif('graphiques') ?>><?= Icone::svg('graphique') ?>Graphiques</a></li>
     </ul>
 
@@ -20,7 +20,9 @@ $actif = static fn (string ...$pages): string => in_array($page, $pages, true) ?
         <li>
             <form method="post" action="<?= e(url('sauvegarde')) ?>">
                 <?= Csrf::champ() ?>
-                <button type="submit" class="menu-lien"><?= Icone::svg('sauvegarde') ?>Télécharger une sauvegarde</button>
+                <button type="submit" class="menu-lien"><?= Icone::svg('sauvegarde') ?>
+                    <span class="min-w-0">Sauvegarder<span class="block text-xs font-normal text-discret">Copie complète de la base</span></span>
+                </button>
             </form>
         </li>
         <li><a class="menu-lien" href="<?= e(url('diagnostic')) ?>"<?= $actif('diagnostic') ?>><?= Icone::svg('diagnostic') ?>Diagnostic</a></li>
