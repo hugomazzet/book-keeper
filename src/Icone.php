@@ -11,6 +11,8 @@ final class Icone
         'fermer'      => 'M6 6l12 12M18 6L6 18',
         'plus'        => 'M12 5v14M5 12h14',
         'liste'       => 'M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01',
+        'objectif'    => 'M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18M12 7.5a4.5 4.5 0 1 0 0 9a4.5 4.5 0 1 0 0-9M12 12h.01',
+        'modifier'    => 'M4 20h4L19 9l-4-4L4 16zM14 6l4 4',
         'graphique'   => 'M3 20h18M6 16v-5M11 16V6M16 16v-8M21 16v-3',
         'imprimer'    => 'M7 9V4h10v5M7 17H5a1 1 0 0 1-1-1v-6a1 1 0 0 1 1-1h14a1 1 0 0 1 1 1v6a1 1 0 0 1-1 1h-2M7 14h10v6H7z',
         'export'      => 'M12 4v11m0 0l-4-4m4 4l4-4M5 20h14',

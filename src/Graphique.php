@@ -15,12 +15,17 @@ final class Graphique
 
     /**
      * Histogramme.
-     * @param array<string, int>    $valeurs  libellé => centimes
-     * @param array<string, string> $classes  libellé => classe CSS de la barre
+     * @param array<string, int>    $valeurs   libellé complet => centimes (libellé repris dans l'infobulle)
+     * @param array<string, string> $classes   libellé => classe CSS de la barre
+     * @param array<string, string> $libelles  libellé => texte court sous l'axe (par défaut : le libellé)
+     * @param ?int $repere   montant d'une ligne pointillée (objectif…), ou null
+     * @param bool $montants montant écrit au-dessus de chaque barre (trop serré pour 12 barres sur téléphone)
      */
-    public static function barres(array $valeurs, array $classes, string $titre, int $largeur, int $hauteur): string
-    {
-        $cadre = self::cadre($largeur, $hauteur, $valeurs);
+    public static function barres(
+        array $valeurs, array $classes, string $titre, int $largeur, int $hauteur,
+        array $libelles = [], ?int $repere = null, string $libelleRepere = '', bool $montants = true,
+    ): string {
+        $cadre = self::cadre($largeur, $hauteur, [...array_values($valeurs), ...($repere === null ? [] : [$repere])]);
         $svg   = self::debut($titre, $largeur, $hauteur) . self::grille($cadre);
 
         $place = ($cadre['droite'] - $cadre['gauche']) / max(1, count($valeurs));
@@ -36,10 +41,13 @@ final class Graphique
                 e("$libelle : " . Format::euros($montant)),
             );
             // Montant au-dessus de la barre, libellé sous l'axe
-            $svg .= self::texte($x + $epais / 2, min($y, $y0) - 6, Format::eurosArrondis($montant), 'valeur', 'middle');
-            $svg .= self::texte($x + $epais / 2, $cadre['bas'] + 18, (string) $libelle, '', 'middle');
+            if ($montants) {
+                $svg .= self::texte($x + $epais / 2, min($y, $y0) - 6, Format::eurosArrondis($montant), 'valeur', 'middle');
+            }
+            $svg .= self::texte($x + $epais / 2, $cadre['bas'] + 18, (string) ($libelles[$libelle] ?? $libelle), '', 'middle');
         }
-        return $svg . '</svg>';
+        // Repère dessiné en dernier : il reste visible par-dessus les barres.
+        return $svg . self::repere($cadre, $repere, $libelleRepere) . '</svg>';
     }
 
     /**
@@ -61,11 +69,7 @@ final class Graphique
             $svg .= self::texte($x($mois), $cadre['bas'] + 18, $etroit ? self::MOIS_INITIALES[$mois] : Format::MOIS_COURTS[$mois], '', 'middle');
         }
 
-        if ($repere !== null) {
-            $y = $cadre['y']($repere);
-            $svg .= sprintf('<line class="repere" x1="%.1f" x2="%.1f" y1="%.1f" y2="%.1f"/>', $cadre['gauche'], $cadre['droite'], $y, $y);
-            $svg .= self::texte($cadre['droite'], $y - 6, $libelleRepere . ' ' . Format::eurosArrondis($repere), 'repere-texte', 'end');
-        }
+        $svg .= self::repere($cadre, $repere, $libelleRepere);
 
         // Rang 0 = la plus récente : dessinée en dernier, donc par-dessus les autres.
         $rang = count($series);
@@ -149,6 +153,17 @@ final class Graphique
             'echelle' => $echelle,
             'y'       => static fn (int $montant): float => $bas - ($montant - $echelle['min']) / $etendue * ($bas - $haut),
         ];
+    }
+
+    /** Ligne horizontale pointillée et son libellé à droite (aucun si $libelle est vide). */
+    private static function repere(array $cadre, ?int $repere, string $libelle): string
+    {
+        if ($repere === null) {
+            return '';
+        }
+        $y = $cadre['y']($repere);
+        return sprintf('<line class="repere" x1="%.1f" x2="%.1f" y1="%.1f" y2="%.1f"/>', $cadre['gauche'], $cadre['droite'], $y, $y)
+             . ($libelle === '' ? '' : self::texte($cadre['droite'], $y - 6, $libelle . ' ' . Format::eurosArrondis($repere), 'repere-texte', 'end'));
     }
 
     private static function debut(string $titre, int $largeur, int $hauteur): string

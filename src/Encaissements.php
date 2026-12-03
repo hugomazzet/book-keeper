@@ -164,6 +164,33 @@ final class Encaissements
         return array_map(intval(...), $requete->fetchAll(PDO::FETCH_KEY_PAIR));
     }
 
+    /**
+     * Sommes de chaque mois d'une année, par type d'activité (taux URSSAF différents),
+     * remboursements déduits : [3 => ['bnc' => …, 'bic_prestations' => …, 'bic_ventes' => …], …].
+     * Les mois sans encaissement sont absents.
+     */
+    public function sommesParMois(int $annee): array
+    {
+        $requete = $this->base->prepare(
+            "SELECT CAST(substr(date_encaissement, 6, 2) AS INTEGER) AS mois,
+                    CASE WHEN regime = 'BNC' THEN 'bnc'
+                         WHEN categorie = ? THEN 'bic_ventes'
+                         ELSE 'bic_prestations' END AS activite,
+                    SUM(montant_centimes) AS somme
+             FROM encaissements
+             WHERE date_encaissement BETWEEN ? AND ?
+             GROUP BY mois, activite"
+        );
+        $requete->execute([CATEGORIE_VENTE, "$annee-01-01", "$annee-12-31"]);
+
+        $sommes = [];
+        foreach ($requete->fetchAll() as $ligne) {
+            $sommes[(int) $ligne['mois']] ??= ['bnc' => 0, 'bic_prestations' => 0, 'bic_ventes' => 0];
+            $sommes[(int) $ligne['mois']][$ligne['activite']] = (int) $ligne['somme'];
+        }
+        return $sommes;
+    }
+
     /** Totaux en centimes des encaissements donnés. */
     public static function totaux(array $encaissements): array
     {

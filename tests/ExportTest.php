@@ -42,7 +42,7 @@ foreach (['encaissements', 'journal', 'sqlite_sequence'] as $table) {
     $sql = "SELECT * FROM $table";
     verifier_egal("copie identique : $table", $base->query($sql)->fetchAll(), $copie->query($sql)->fetchAll());
 }
-verifier_egal('version conservée', 1, $copie->query('PRAGMA user_version')->fetchColumn());
+verifier_egal('version conservée', 3, $copie->query('PRAGMA user_version')->fetchColumn());
 verifier_refus('journal protégé dans la copie', 'ne peut pas être effacé', fn () => $copie->exec('DELETE FROM journal'));
 
 $base = $enc = $copie = null;

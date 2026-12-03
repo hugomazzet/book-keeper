@@ -54,6 +54,14 @@ created_at, updated_at. Contraintes CHECK, index sur la date, migrations via `PR
   ni JS (CSP). CA net des remboursements ; 3 dernières années en courbes ; mois en cours en pointillé.
 - Version imprimable (`impression`) : lignes de la liste (filtre compris) en ordre chronologique,
   groupées par mois, totaux BNC/BIC/général ; impression ou PDF via le navigateur, sans PDF côté serveur.
+- Revenu net (`revenu`, `revenu-modifier`) : CA − URSSAF − impôts par mois, comparé à un objectif
+  mensuel (barre de progression). Calculs dans `Revenu`, accès dans `Charges` (migrations 2 et 3 :
+  `reglages_annee`, `charges_mois`, `journal_revenu` rempli par triggers). Réglages par année
+  (objectif, taux BNC / BIC prestations / BIC ventes / formation professionnelle en centièmes de
+  point, acompte), repris de l'année précédente tant qu'ils ne sont pas enregistrés. URSSAF vide =
+  estimation (CA arrondi à l'euro × taux de l'activité, plus CA déclaré total × taux de formation,
+  chaque part arrondie à l'euro), impôts vides = acompte. Déclaration URSSAF mensuelle. Mois à venir ignorés ;
+  « objectif à date » sur les mois terminés seulement.
 - Panneau gauche (`src/vues/menu.php`) = navigation et outils globaux ; panneau droit
   (`src/vues/actions/<vue>.php`) = actions de la vue ; sans fichier, colonne vide pour rester centré.
   Gauche fixe dès 1 024 px (sinon burger), droit fixe dès 1 280 px (sinon « ⋯ ») ; `popover` natif.

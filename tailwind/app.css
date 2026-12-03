@@ -175,6 +175,25 @@
         .serie-0 circle, .serie-1 circle, .serie-2 circle { @apply stroke-carte; }
     }
     rect.serie-0 { @apply fill-accent; }
+    .graphique rect.en-cours { @apply fill-discret/10 stroke-discret/60; stroke-dasharray: 3 3; }
+
+    /* Page Revenu net : tableau mensuel et barres de progression vers l'objectif */
+    .tableau-revenu {
+        @apply w-full text-[0.8125rem] tabular-nums sm:text-sm;
+        th, td { @apply py-2 pl-2 text-right whitespace-nowrap sm:pl-4; }
+        th:first-child { @apply pl-0; }
+        thead th { @apply font-normal text-discret; }
+        tbody tr { @apply border-t border-trait; }
+        tr.a-venir { @apply text-discret/60; }
+        .estime { @apply text-discret italic; }
+        tfoot tr { @apply border-t-2 border-trait font-semibold; }
+    }
+    .jauge {
+        @apply h-1.5 w-16;
+        .jauge-fond { @apply fill-texte/10; }
+        .jauge-valeur { @apply fill-bic/70; }
+        &.atteint .jauge-valeur { @apply fill-accent; }
+    }
     .legende {
         @apply inline-block h-1 w-5 rounded-full;
         &.legende-0 { @apply bg-accent; }
