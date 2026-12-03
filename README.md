@@ -68,15 +68,20 @@ Disposition visée, où `uXXX` est l'identifiant du compte :
    la remplir :
    - `environnement` : `'prod'`
    - `base` : `'/home/uXXX/book-keeper-donnees/recettes.sqlite'`
-   - `creer_base` : `true` (pour la première visite seulement)
+   - `creer_base` : `false` si la base est envoyée depuis le Mac (point 5), `true` pour partir
+     d'un livre vide (première visite seulement, puis remettre `false`)
    - `dossier_prive` : `'/home/uXXX/book-keeper-donnees'`
    - `mot_de_passe_hash` : un nouveau mot de passe, généré sur le Mac
-4. **Paquet** : `bin/paquet.sh`.
+4. **Paquet** : `bin/paquet.sh`. Pour reprendre les données du Mac, en faire une copie propre :
+   `php bin/sauvegarde.php ../book-keeper-envoi/recettes.sqlite` (ne plus rien saisir en local
+   avant l'envoi).
 5. **Envoi** : respecter la disposition ci-dessus, en affichant les fichiers cachés dans le client
-   FTP (`.htaccess` et `.user.ini` sont indispensables). Choisir FTPS ou SFTP si possible. Envoyer
-   la configuration sous le nom `config/config.php`. Supprimer la page d'accueil par défaut de
-   Hostinger si elle est dans `public_html/`.
-6. **Première visite** : se connecter, ce qui crée la base. Remettre ensuite `creer_base` à `false`
+   FTP (`.htaccess` et `.user.ini` sont indispensables). Choisir FTPS ou SFTP, ou le gestionnaire
+   de fichiers de hPanel : jamais de FTP en clair pour la base, qui contient les noms des clients.
+   Envoyer la configuration sous le nom `config/config.php` et la base dans `book-keeper-donnees/`
+   (droits 600). Supprimer la page d'accueil par défaut de Hostinger si elle est dans `public_html/`.
+   Effacer ensuite les copies locales de la configuration et de la base.
+6. **Première visite** : se connecter. Si la base a été créée vide, remettre `creer_base` à `false`
    dans le `config.php` du serveur.
 7. **Contrôles** : ouvrir « Diagnostic », dans le menu. Tout doit être « OK ». Vérifier que
    l'adresse IP affichée est bien la sienne, sinon le blocage des tentatives porterait sur tout
@@ -84,8 +89,9 @@ Disposition visée, où `uXXX` est l'identifiant du compte :
 8. **Blocages** : ces adresses doivent donner une erreur 403 ou 404 :
    `/.htaccess`, `/.user.ini`, `/config/config.php`, `/src/Auth.php`. Et `http://` doit renvoyer
    vers `https://`.
-9. **Données** : importer l'historique, comparer les totaux par année à Numbers, puis télécharger
-   une première sauvegarde.
+9. **Données** : comparer les totaux par année à ceux du Mac (ou importer l'historique si la base
+   est partie vide), puis télécharger une première sauvegarde. À partir de là, la base en ligne
+   est la seule référence : ne plus jamais y envoyer la base du Mac.
 
 ### Si ça ne marche pas
 
