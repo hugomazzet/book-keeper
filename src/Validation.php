@@ -64,6 +64,62 @@ final class Validation
     }
 
     /**
+     * Formulaire de la page Revenu net : réglages de l'année et montants payés des
+     * mois écoulés. Un montant mensuel vide vaut null (estimation ou acompte).
+     *
+     * @return array{reglages: array<string, int>, mois: array<int, array{urssaf: ?int, impots: ?int}>,
+     *               champs: array, erreurs: array<string, string>}
+     */
+    public static function charges(array $saisie, int $moisEcoules): array
+    {
+        $reglages = [];
+        $erreurs  = [];
+        $champs   = [];
+
+        foreach (['objectif' => 'objectif_centimes', 'acompte' => 'acompte_centimes'] as $nom => $cle) {
+            $champs[$nom]   = self::texte($saisie[$nom] ?? null);
+            $reglages[$cle] = self::montant($champs[$nom] === '' ? '0' : $champs[$nom]);
+            if ($reglages[$cle] === null || $reglages[$cle] < 0) {
+                $erreurs[$nom] = 'Montant invalide (exemple : 1500).';
+            }
+        }
+        foreach (['taux_bnc', 'taux_bic_prestations', 'taux_bic_ventes', 'taux_cfp'] as $nom) {
+            $champs[$nom]   = self::texte($saisie[$nom] ?? null);
+            $reglages[$nom] = self::taux($champs[$nom]);
+            if ($reglages[$nom] === null) {
+                $erreurs[$nom] = 'Taux invalide (exemple : 21,5).';
+            }
+        }
+
+        $mois = [];
+        foreach (['urssaf', 'impots'] as $nom) {
+            $liste = is_array($saisie[$nom] ?? null) ? $saisie[$nom] : [];
+            for ($n = 1; $n <= $moisEcoules; $n++) {
+                $texte = self::texte($liste[$n] ?? null);
+                $champs[$nom][$n]   = $texte;
+                $montant            = $texte === '' ? null : self::montant($texte);
+                $mois[$n][$nom]     = $montant;
+                if ($texte !== '' && ($montant === null || $montant < 0)) {
+                    $erreurs["{$nom}_$n"] = 'Montant invalide.';
+                }
+            }
+        }
+
+        return ['reglages' => $reglages, 'mois' => $mois, 'champs' => $champs, 'erreurs' => $erreurs];
+    }
+
+    /** « 21,5 », « 21,50 % » → 2150 (centièmes de point), entre 0 et 100 %. Null si illisible. */
+    public static function taux(string $texte): ?int
+    {
+        $texte = (string) preg_replace('/[\s\x{00A0}\x{202F}%]/u', '', $texte);
+        if (preg_match('/^(\d{1,3})(?:[.,](\d{1,2}))?$/D', $texte, $m) !== 1) {
+            return null;
+        }
+        $taux = (int) $m[1] * 100 + (int) str_pad($m[2] ?? '', 2, '0');
+        return $taux <= 10000 ? $taux : null;
+    }
+
+    /**
      * « 1 234,56 € », « -150,00 », « 12.5 » → centimes. Null si illisible.
      * « 1.234 » est refusé : impossible de savoir si le point sépare les milliers.
      */

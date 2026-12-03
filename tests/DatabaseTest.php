@@ -81,7 +81,7 @@ new Encaissements(Database::ouvrir($fichier, true))->ajouter($valide);
 verifier_egal('droits du fichier', '0600', sprintf('%04o', fileperms($fichier) & 0777));
 $b = Database::ouvrir($fichier, false);
 verifier_egal('données conservées', 1, $b->query('SELECT COUNT(*) FROM encaissements')->fetchColumn());
-verifier_egal('version', 1, $b->query('PRAGMA user_version')->fetchColumn());
+verifier_egal('version', 3, $b->query('PRAGMA user_version')->fetchColumn());
 $b->exec('PRAGMA user_version = 99');
 verifier_refus('base trop récente', 'plus récente', fn () => Database::ouvrir($fichier, false));
 $b = null;

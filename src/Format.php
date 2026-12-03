@@ -26,6 +26,20 @@ final class Format
         return ($euros < 0 ? "\u{2212}" : '') . number_format(abs($euros), 0, '', "\u{00A0}") . "\u{00A0}€";
     }
 
+    /** 0.974 → « 97 % » */
+    public static function pourcent(float $part): string
+    {
+        $valeur = (int) round($part * 100);
+        return ($valeur < 0 ? "\u{2212}" : '') . abs($valeur) . "\u{00A0}%";
+    }
+
+    /** 2150 (centièmes de point) → « 21,5 », pour un champ de saisie ou un texte */
+    public static function taux(int $centiemes): string
+    {
+        $texte = sprintf('%d,%02d', intdiv($centiemes, 100), $centiemes % 100);
+        return rtrim(rtrim($texte, '0'), ',');
+    }
+
     /** 123456 → « 1234,56 », pour un champ de saisie */
     public static function montantSaisi(int $centimes): string
     {

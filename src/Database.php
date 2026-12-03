@@ -89,7 +89,7 @@ final class Database
      */
     private static function migrations(): array
     {
-        return [1 => self::migration1()];
+        return [1 => self::migration1(), 2 => self::migration2(), 3 => self::migration3()];
     }
 
     private static function migration1(): string
@@ -156,6 +156,108 @@ final class Database
             CREATE TRIGGER journal_non_supprimable BEFORE DELETE ON journal BEGIN
                 SELECT RAISE(ABORT, 'Le journal ne peut pas être effacé');
             END;
+            SQL;
+    }
+
+    /**
+     * Page Revenu net : réglages de chaque année (objectif, taux URSSAF, acompte
+     * d'impôt) et montants réellement payés chaque mois. Un montant NULL signifie
+     * « pas encore saisi » : l'application utilise alors l'estimation.
+     */
+    private static function migration2(): string
+    {
+        $centimes  = static fn (string $c, bool $nul): string =>
+            "$c INTEGER" . ($nul ? '' : ' NOT NULL') . " CHECK ($c IS NULL OR (typeof($c) = 'integer' AND $c >= 0))";
+        // Taux en centièmes de point : 2150 = 21,50 %
+        $taux = static fn (string $c): string =>
+            "$c INTEGER NOT NULL CHECK (typeof($c) = 'integer' AND $c BETWEEN 0 AND 10000)";
+        $maintenant = "strftime('%Y-%m-%dT%H:%M:%SZ', 'now')";
+
+        $journal = self::journalRevenu('reglages_annee', self::COLONNES_REGLAGES_V2)
+                 . self::journalRevenu('charges_mois', ['annee', 'mois', 'urssaf_centimes', 'impots_centimes', 'updated_at']);
+
+        return <<<SQL
+            CREATE TABLE reglages_annee (
+                annee INTEGER PRIMARY KEY CHECK (typeof(annee) = 'integer' AND annee BETWEEN 2000 AND 2999),
+                {$centimes('objectif_centimes', false)},
+                {$taux('taux_bnc')},
+                {$taux('taux_bic_prestations')},
+                {$taux('taux_bic_ventes')},
+                {$centimes('acompte_centimes', false)},
+                updated_at TEXT NOT NULL DEFAULT ($maintenant)
+            );
+
+            CREATE TABLE charges_mois (
+                annee INTEGER NOT NULL CHECK (typeof(annee) = 'integer' AND annee BETWEEN 2000 AND 2999),
+                mois  INTEGER NOT NULL CHECK (typeof(mois) = 'integer' AND mois BETWEEN 1 AND 12),
+                {$centimes('urssaf_centimes', true)},
+                {$centimes('impots_centimes', true)},
+                updated_at TEXT NOT NULL DEFAULT ($maintenant),
+                PRIMARY KEY (annee, mois)
+            );
+
+            -- Journal de ces deux tables, sur le modèle de celui des encaissements.
+            CREATE TABLE journal_revenu (
+                id             INTEGER PRIMARY KEY AUTOINCREMENT,
+                horodatage     TEXT NOT NULL DEFAULT ($maintenant),
+                action         TEXT NOT NULL CHECK (action IN ('creation', 'modification', 'suppression')),
+                table_modifiee TEXT NOT NULL,
+                cle            TEXT NOT NULL,
+                avant          TEXT,
+                apres          TEXT
+            );
+            $journal
+            CREATE TRIGGER journal_revenu_non_modifiable BEFORE UPDATE ON journal_revenu BEGIN
+                SELECT RAISE(ABORT, 'Le journal ne peut pas être modifié');
+            END;
+            CREATE TRIGGER journal_revenu_non_supprimable BEFORE DELETE ON journal_revenu BEGIN
+                SELECT RAISE(ABORT, 'Le journal ne peut pas être effacé');
+            END;
+            SQL;
+    }
+
+    /**
+     * Taux de la contribution à la formation professionnelle, à part : elle se calcule
+     * sur le chiffre d'affaires total. Les triggers du journal sont recréés pour
+     * inclure la nouvelle colonne.
+     */
+    private static function migration3(): string
+    {
+        $taux     = "taux_cfp INTEGER NOT NULL DEFAULT 30 CHECK (typeof(taux_cfp) = 'integer' AND taux_cfp BETWEEN 0 AND 10000)";
+        $colonnes = [...array_slice(self::COLONNES_REGLAGES_V2, 0, -1), 'taux_cfp', 'updated_at'];
+        return "ALTER TABLE reglages_annee ADD COLUMN $taux;
+            DROP TRIGGER reglages_annee_creation;
+            DROP TRIGGER reglages_annee_modification;
+            DROP TRIGGER reglages_annee_suppression;
+            " . self::journalRevenu('reglages_annee', $colonnes);
+    }
+
+    private const COLONNES_REGLAGES_V2 = [
+        'annee', 'objectif_centimes', 'taux_bnc', 'taux_bic_prestations', 'taux_bic_ventes', 'acompte_centimes', 'updated_at',
+    ];
+
+    /** Triggers qui tracent les changements d'une table de la page Revenu net dans journal_revenu. */
+    private static function journalRevenu(string $table, array $colonnes): string
+    {
+        $cle = $table === 'reglages_annee' ? 'NEW.annee' : "NEW.annee || '-' || printf('%02d', NEW.mois)";
+        $cleAncienne = str_replace('NEW.', 'OLD.', $cle);
+        $json = static fn (string $p): string => 'json_object(' . implode(', ', array_map(
+            static fn (string $c): string => "'$c', $p.$c", $colonnes)) . ')';
+
+        return <<<SQL
+            CREATE TRIGGER {$table}_creation AFTER INSERT ON $table BEGIN
+                INSERT INTO journal_revenu (action, table_modifiee, cle, apres)
+                VALUES ('creation', '$table', $cle, {$json('NEW')});
+            END;
+            CREATE TRIGGER {$table}_modification AFTER UPDATE ON $table BEGIN
+                INSERT INTO journal_revenu (action, table_modifiee, cle, avant, apres)
+                VALUES ('modification', '$table', $cle, {$json('OLD')}, {$json('NEW')});
+            END;
+            CREATE TRIGGER {$table}_suppression AFTER DELETE ON $table BEGIN
+                INSERT INTO journal_revenu (action, table_modifiee, cle, avant)
+                VALUES ('suppression', '$table', $cleAncienne, {$json('OLD')});
+            END;
+
             SQL;
     }
 
