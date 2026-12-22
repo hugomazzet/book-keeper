@@ -13,6 +13,24 @@ for (const panneau of document.querySelectorAll('#menu, #actions')) {
     });
 }
 
+// Saisie : en BNC, la catégorie est forcément « Prestation de service » et ne se modifie pas.
+const categorie = document.querySelector('select[data-bnc]');
+if (categorie) {
+    const appliquer = () => {
+        const bnc = categorie.form.querySelector('[name="regime"]:checked')?.value === 'BNC';
+        if (bnc) {
+            categorie.value = categorie.dataset.bnc;
+        }
+        categorie.disabled = bnc;
+    };
+    categorie.form.addEventListener('change', (evenement) => {
+        if (evenement.target.name === 'regime') {
+            appliquer();
+        }
+    });
+    appliquer();
+}
+
 // Filtres : changer une liste déroulante envoie le formulaire.
 for (const formulaire of document.querySelectorAll('[data-envoi-auto]')) {
     for (const liste of formulaire.querySelectorAll('select')) {

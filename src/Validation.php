@@ -50,6 +50,12 @@ final class Validation
             }
         }
 
+        // Seules combinaisons possibles : BIC prestation, BIC vente, BNC prestation.
+        if (!isset($erreurs['regime']) && !isset($erreurs['categorie'])
+            && !self::activiteValide($valeurs['regime'], $valeurs['categorie'])) {
+            $erreurs['categorie'] = 'Une vente de marchandises relève toujours du BIC.';
+        }
+
         $montant = self::montant(self::texte($saisie['montant'] ?? null));
         if ($montant === null) {
             $erreurs['montant'] = 'Montant invalide (exemple : 1234,56).';
@@ -61,6 +67,12 @@ final class Validation
         $valeurs['montant_centimes'] = $remboursement && $montant !== null ? -$montant : $montant;
 
         return ['valeurs' => $valeurs, 'erreurs' => $erreurs];
+    }
+
+    /** Faux pour une vente de marchandises en BNC, qui n'existe pas (ventes = BIC uniquement). */
+    public static function activiteValide(string $regime, string $categorie): bool
+    {
+        return !($regime === 'BNC' && $categorie === CATEGORIE_VENTE);
     }
 
     /**

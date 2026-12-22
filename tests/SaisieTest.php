@@ -86,3 +86,14 @@ verifier('hors période', !$f->contient(['date_encaissement' => '2026-04-01'] + 
 $id = $enc->ajouter(['facture' => '123'] + $valeurs);
 $enc->modifier($id, ['facture' => '0123'] + $valeurs, $enc->trouver((string) $id)['updated_at']);
 verifier_egal('zéro de tête conservé', '0123', $enc->trouver((string) $id)['facture']);
+
+// Activité : pas de vente de marchandises en BNC
+$base_saisie = ['client' => 'Zoé', 'facture' => 'F1', 'date_encaissement' => '2026-03-09', 'designation' => 'D',
+    'paiement' => 'Carte', 'montant' => '10'];
+$activite = static fn (string $regime, string $categorie): array => array_keys(
+    Validation::encaissement(['regime' => $regime, 'categorie' => $categorie] + $base_saisie, '2026-12-01')['erreurs']);
+verifier_egal('BIC prestation', [], $activite('BIC', CATEGORIES[0]));
+verifier_egal('BIC vente', [], $activite('BIC', CATEGORIE_VENTE));
+verifier_egal('BNC prestation', [], $activite('BNC', CATEGORIES[0]));
+verifier_egal('BNC vente refusée', ['categorie'], $activite('BNC', CATEGORIE_VENTE));
+verifier_egal('régime absent : pas d\'erreur de combinaison en plus', ['regime'], $activite('', CATEGORIE_VENTE));

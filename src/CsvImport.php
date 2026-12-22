@@ -85,6 +85,10 @@ final class CsvImport
 
         // Régime absent : il sera choisi à l'aperçu. Présent mais inconnu : erreur.
         $regimeLu = ($brut['regime'] ?? '') === '' ? null : self::dansListe($brut['regime'], REGIMES);
+        // Une vente ne peut être qu'en BIC : inutile de demander le régime à l'aperçu.
+        if ($regimeLu === null && $saisie['categorie'] === CATEGORIE_VENTE) {
+            $regimeLu = 'BIC';
+        }
         $saisie['regime'] = $regimeLu ?? REGIMES[0];
 
         ['valeurs' => $valeurs, 'erreurs' => $erreurs] =
@@ -94,7 +98,7 @@ final class CsvImport
             $erreurs['date_encaissement'] = 'Date illisible (attendu : 07/01/2026 ou 7 janvier 2026).';
         }
         foreach (['categorie' => CATEGORIES, 'paiement' => PAIEMENTS, 'regime' => REGIMES] as $champ => $liste) {
-            if (isset($erreurs[$champ])) {
+            if (isset($erreurs[$champ]) && !in_array($saisie[$champ], $liste, true)) {
                 $erreurs[$champ] = 'Valeur inconnue (attendu : ' . implode(', ', $liste) . ').';
             }
         }

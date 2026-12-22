@@ -32,6 +32,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         rediriger('liste', $_SESSION['filtre'] ?? []);
     }
 
+    // En BNC, la liste des catégories est bloquée (donc non envoyée) : seule la
+    // prestation de service existe.
+    if (($_POST['regime'] ?? null) === 'BNC') {
+        $_POST['categorie'] = CATEGORIES[0];
+    }
+
     $remboursement = isset($_POST['remboursement']);
     ['valeurs' => $valeurs, 'erreurs' => $erreurs] =
         Validation::encaissement($_POST, $aujourdhui, $remboursement);

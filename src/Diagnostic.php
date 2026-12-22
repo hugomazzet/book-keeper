@@ -55,6 +55,12 @@ final class Diagnostic
                 . ', ' . $connexion->query('SELECT COUNT(*) FROM journal')->fetchColumn() . ' lignes de journal',
             ];
         });
+        $noter('Ventes de marchandises en BIC', static function () use ($base) {
+            $requete = Database::ouvrir($base, false)->prepare("SELECT COUNT(*) FROM encaissements WHERE regime = 'BNC' AND categorie = ?");
+            $requete->execute([CATEGORIE_VENTE]);
+            $nombre = (int) $requete->fetchColumn();
+            return [$nombre === 0, $nombre === 0 ? 'aucune vente en BNC' : "$nombre vente(s) en BNC : à corriger en BIC"];
+        });
         $noter('Adresse IP vue par l\'application', static fn () => [null, ($_SERVER['REMOTE_ADDR'] ?? '?') . ' (doit être la tienne)']);
 
         return $resultats;

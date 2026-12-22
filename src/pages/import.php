@@ -55,6 +55,8 @@ if ($action === 'confirmer') {
         } elseif (!in_array($regimes[$i] ?? null, REGIMES, true)) {
             // Formulaire tronqué ou modifié
             $erreur = 'Rien n\'a été importé : le régime de certaines lignes n\'a pas été reçu.';
+        } elseif (!Validation::activiteValide($regimes[$i], $ligne['valeurs']['categorie'])) {
+            $erreur = 'Rien n\'a été importé : ligne ' . $ligne['numero'] . ', une vente de marchandises relève toujours du BIC.';
         } elseif (!isset($ignorer[$i])) {
             $retenues[] = ['regime' => $regimes[$i]] + $ligne['valeurs'];
         }

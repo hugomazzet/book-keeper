@@ -73,12 +73,12 @@ verifier_refus('trop de lignes', '400 lignes', fn () => $lire($entete . str_repe
 
 // Aller-retour avec l'export, régime et formules compris
 $origine = ['client' => '=Zoé; "A"', 'devis' => null, 'facture' => '0042', 'date_encaissement' => '2026-03-09', 'designation' => "-L'été",
-            'categorie' => CATEGORIES[1], 'regime' => 'BNC', 'paiement' => 'Espèces', 'montant_centimes' => -123405];
+            'categorie' => CATEGORIES[1], 'regime' => 'BIC', 'paiement' => 'Espèces', 'montant_centimes' => -123405];
 $l = $premiere(CsvExport::generer([$origine]));
 ksort($origine);
 ksort($l['valeurs']);
 verifier_egal('aller-retour', $origine, $l['valeurs']);
-verifier_egal('régime lu', 'BNC', $l['regime_lu']);
+verifier_egal('régime lu', 'BIC', $l['regime_lu']);
 verifier_egal('signature', CsvImport::signature($origine), CsvImport::signature(['client' => '=ZOE; "A"'] + $l['valeurs']));
 
 // Tout ou rien
@@ -89,3 +89,10 @@ verifier_egal('rien d\'écrit', 0, $base->query('SELECT COUNT(*) FROM encaisseme
 verifier_egal('journal vide', 0, $base->query('SELECT COUNT(*) FROM journal')->fetchColumn());
 $enc->importer([$origine, $origine]);
 verifier_egal('lot accepté', 2, $base->query('SELECT COUNT(*) FROM journal')->fetchColumn());
+
+// Ventes de marchandises : toujours en BIC
+$vente = $premiere($entete . str_replace('Prestation de service', 'Vente de marchandises', $bonne));
+verifier('vente sans régime : BIC d\'office', $vente['erreurs'] === [] && $vente['regime_lu'] === 'BIC' && $vente['valeurs']['regime'] === 'BIC');
+$avecRegime = "Client;Devis;Facture;Encaissement;Désignation;Catégorie;Paiement;Montant;Régime\n";
+$venteBnc = $premiere($avecRegime . str_replace(["Prestation de service", "€\n"], ['Vente de marchandises', "€;BNC\n"], $bonne));
+verifier_egal('vente en BNC refusée avec le bon message', ['categorie' => 'Une vente de marchandises relève toujours du BIC.'], $venteBnc['erreurs']);

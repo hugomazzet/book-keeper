@@ -25,6 +25,9 @@ Table `encaissements` : id, client, devis (facultatif), facture, date_encaisseme
 designation, categorie, regime, paiement, montant_centimes (entier non nul, négatif = remboursement),
 created_at, updated_at. Contraintes CHECK, index sur la date, migrations via `PRAGMA user_version`.
 - categorie : Prestation de service, Vente de marchandises. regime : BNC, BIC (indépendants).
+- Combinaisons possibles : BIC prestation, BIC vente, BNC prestation. Une vente en BNC est
+  refusée par `Validation::activiteValide()` (saisie, import) et par la base (migration 4, triggers) ;
+  le diagnostic compte les anciennes lignes incohérentes. À l'import, une vente sans régime passe en BIC.
 - paiement : Virement, Espèces, Chèque, Carte, Autre.
 - Listes définies à un seul endroit : `src/listes.php`.
 

@@ -87,6 +87,20 @@ $liste = static function (string $nom, array $options) use ($champs): string {
         </div>
 
         <div>
+            <label for="facture" class="etiquette">N° de facture ou d'avoir</label>
+            <input <?= $attributs('facture') ?> <?= $valeur('facture') ?> type="text" required maxlength="50"
+                   autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" class="champ mt-2">
+            <?= $erreur('facture') ?>
+        </div>
+
+        <div>
+            <label for="devis" class="etiquette">N° de devis <span class="font-normal text-discret">(facultatif)</span></label>
+            <input <?= $attributs('devis') ?> <?= $valeur('devis') ?> type="text" maxlength="50"
+                   autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" class="champ mt-2">
+            <?= $erreur('devis') ?>
+        </div>
+
+        <div>
             <label for="date_encaissement" class="etiquette">Date d'encaissement</label>
             <input <?= $attributs('date_encaissement') ?> <?= $valeur('date_encaissement') ?> type="date" required
                    min="2000-01-01" max="<?= e($aujourdhui) ?>" class="champ mt-2">
@@ -107,20 +121,6 @@ $liste = static function (string $nom, array $options) use ($champs): string {
         </div>
 
         <div>
-            <label for="facture" class="etiquette">N° de facture ou d'avoir</label>
-            <input <?= $attributs('facture') ?> <?= $valeur('facture') ?> type="text" required maxlength="50"
-                   autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" class="champ mt-2">
-            <?= $erreur('facture') ?>
-        </div>
-
-        <div>
-            <label for="devis" class="etiquette">N° de devis <span class="font-normal text-discret">(facultatif)</span></label>
-            <input <?= $attributs('devis') ?> <?= $valeur('devis') ?> type="text" maxlength="50"
-                   autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" class="champ mt-2">
-            <?= $erreur('devis') ?>
-        </div>
-
-        <div>
             <label for="paiement" class="etiquette">Paiement</label>
             <div class="selection mt-2"><select <?= $attributs('paiement') ?> class="champ"><?= $liste('paiement', PAIEMENTS) ?></select><?= $chevron ?></div>
             <?= $erreur('paiement') ?>
@@ -128,7 +128,9 @@ $liste = static function (string $nom, array $options) use ($champs): string {
 
         <div>
             <label for="categorie" class="etiquette">Catégorie</label>
-            <div class="selection mt-2"><select <?= $attributs('categorie') ?> class="champ"><?= $liste('categorie', CATEGORIES) ?></select><?= $chevron ?></div>
+            <?php // En BNC, seule la prestation de service existe : liste bloquée (voir app.js et pages/saisie.php). ?>
+            <div class="selection mt-2"><select <?= $attributs('categorie') ?> data-bnc="<?= e(CATEGORIES[0]) ?>"
+                class="champ disabled:cursor-not-allowed disabled:opacity-60" <?= $champs['regime'] === 'BNC' ? 'disabled' : '' ?>><?= $liste('categorie', CATEGORIES) ?></select><?= $chevron ?></div>
             <?= $erreur('categorie') ?>
         </div>
 

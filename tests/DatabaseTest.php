@@ -10,16 +10,24 @@ $valide = [
 $base = Database::ouvrir(':memory:', true);
 $enc  = new Encaissements($base);
 
-// Toutes les combinaisons de listes sont acceptées par la base
+// Toutes les combinaisons possibles sont acceptées par la base (pas de vente en BNC)
 $id = 0;
 foreach (CATEGORIES as $categorie) {
     foreach (REGIMES as $regime) {
         foreach (PAIEMENTS as $paiement) {
-            $id = $enc->ajouter(compact('categorie', 'regime', 'paiement') + $valide);
+            if (Validation::activiteValide($regime, $categorie)) {
+                $id = $enc->ajouter(compact('categorie', 'regime', 'paiement') + $valide);
+            }
         }
     }
 }
-verifier_egal('toutes les combinaisons', 20, $id);
+verifier_egal('toutes les combinaisons possibles', 15, $id);
+verifier_refus('vente en BNC refusée par la base', 'relève toujours du BIC',
+    static fn () => $enc->ajouter(['categorie' => CATEGORIE_VENTE, 'regime' => 'BNC'] + $valide));
+$vente = $enc->ajouter(['categorie' => CATEGORIE_VENTE, 'regime' => 'BIC'] + $valide);
+verifier_refus('passage d\'une vente en BNC refusé', 'relève toujours du BIC',
+    static fn () => $base->exec("UPDATE encaissements SET regime = 'BNC' WHERE id = $vente"));
+verifier('prestation passée en BNC acceptée', $base->exec("UPDATE encaissements SET regime = 'BNC' WHERE id = 6") === 1);
 verifier('remboursement accepté', $enc->ajouter(['montant_centimes' => -500] + $valide) > 0);
 verifier('29 février bissextile', $enc->ajouter(['date_encaissement' => '2028-02-29'] + $valide) > 0);
 
@@ -81,7 +89,7 @@ new Encaissements(Database::ouvrir($fichier, true))->ajouter($valide);
 verifier_egal('droits du fichier', '0600', sprintf('%04o', fileperms($fichier) & 0777));
 $b = Database::ouvrir($fichier, false);
 verifier_egal('données conservées', 1, $b->query('SELECT COUNT(*) FROM encaissements')->fetchColumn());
-verifier_egal('version', 3, $b->query('PRAGMA user_version')->fetchColumn());
+verifier_egal('version', 4, $b->query('PRAGMA user_version')->fetchColumn());
 $b->exec('PRAGMA user_version = 99');
 verifier_refus('base trop récente', 'plus récente', fn () => Database::ouvrir($fichier, false));
 $b = null;

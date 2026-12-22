@@ -89,7 +89,7 @@ final class Database
      */
     private static function migrations(): array
     {
-        return [1 => self::migration1(), 2 => self::migration2(), 3 => self::migration3()];
+        return [1 => self::migration1(), 2 => self::migration2(), 3 => self::migration3(), 4 => self::migration4()];
     }
 
     private static function migration1(): string
@@ -230,6 +230,23 @@ final class Database
             DROP TRIGGER reglages_annee_modification;
             DROP TRIGGER reglages_annee_suppression;
             " . self::journalRevenu('reglages_annee', $colonnes);
+    }
+
+    /**
+     * Une vente de marchandises relève toujours du BIC : la base refuse une vente en
+     * BNC. Triggers plutôt que CHECK, qui demanderait de recréer la table. Les lignes
+     * déjà enregistrées ne sont pas touchées (voir le diagnostic).
+     */
+    private static function migration4(): string
+    {
+        $vente = self::listeSql([CATEGORIE_VENTE]);
+        $refus = "SELECT RAISE(ABORT, 'Une vente de marchandises relève toujours du BIC')";
+        return <<<SQL
+            CREATE TRIGGER encaissements_vente_bic_creation BEFORE INSERT ON encaissements
+            WHEN NEW.regime = 'BNC' AND NEW.categorie = $vente BEGIN $refus; END;
+            CREATE TRIGGER encaissements_vente_bic_modification BEFORE UPDATE OF regime, categorie ON encaissements
+            WHEN NEW.regime = 'BNC' AND NEW.categorie = $vente BEGIN $refus; END;
+            SQL;
     }
 
     private const COLONNES_REGLAGES_V2 = [

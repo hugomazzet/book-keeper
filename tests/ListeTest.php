@@ -52,7 +52,7 @@ $ajout('2026-01-01', 'BNC', CATEGORIES[0], 2000);
 $ajout('2026-03-31', 'BIC', CATEGORIES[0], 500);
 $ajout('2026-03-31', 'BIC', CATEGORIES[1], 300, 'Hélène');
 $ajout('2026-04-01', 'BNC', CATEGORIES[0], -700);
-$ajout('2026-04-02', 'BNC', CATEGORIES[1], 50);
+$ajout('2026-04-02', 'BNC', CATEGORIES[0], 50);
 $ids = static fn (array $get): array => array_column($enc->lister($filtre($get)), 'id');
 
 verifier_egal('année, ordre décroissant', [6, 5, 4, 3, 2], $ids([]));

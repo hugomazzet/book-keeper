@@ -94,7 +94,7 @@ $noms = ['client' => 'Client', 'devis' => 'Devis', 'facture' => 'Facture', 'date
                     </div>
                     <div class="mt-2 flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
                         <div role="radiogroup" aria-label="Régime, ligne <?= e($l['numero']) ?>" class="grid grid-cols-2 gap-2">
-                            <?php foreach (REGIMES as $r): ?>
+                            <?php foreach ($v['categorie'] === CATEGORIE_VENTE ? ['BIC'] : REGIMES as $r): ?>
                                 <label class="choix min-h-11 w-20 text-sm"><input type="radio" name="regime[<?= e($i) ?>]" value="<?= e($r) ?>" class="sr-only" <?= $r === $regime ? 'checked' : '' ?>><?= e($r) ?></label>
                             <?php endforeach ?>
                         </div>
